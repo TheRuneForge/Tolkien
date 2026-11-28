@@ -1,17 +1,41 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "config:recommended"
   ],
   "dependencyDashboard": true,
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "rangeStrategy": "bump",
   "packageRules": [
     {
       "description": "Group non-breaking dependency updates",
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "non-major dependencies"
+    },
+    {
+      "description": "Language runtimes and system tools come from the Ubuntu APT repositories of ubuntu-latest and follow the Ubuntu LTS, so their maintenance and security updates arrive through APT, not through Renovate",
+      "matchPackageNames": [
+        "node",
+        "nodejs",
+        "python",
+        "python3",
+        "rust",
+        "rustc",
+        "cargo"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Workflow actions are referenced by tag and pinned by actions.lock; a commit SHA in a workflow fails at startup where the lockfile is required",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "pinDigests": false
     }
   ]
 }

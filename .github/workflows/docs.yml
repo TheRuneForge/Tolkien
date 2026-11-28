@@ -28,16 +28,17 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Python
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.15.2"
+      - name: Install Python from Ubuntu APT
+        run: sh .github/scripts/ubuntu-toolchain.sh python3 python3-venv
 
+      # Ubuntu's Python refuses pip outside a virtual environment (PEP 668).
       - name: Install documentation dependencies
-        run: python -m pip install -r requirements-docs.txt
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs-venv"
+          "$RUNNER_TEMP/docs-venv/bin/pip" install -r requirements-docs.txt
 
       - name: Build site
-        run: zensical build --clean
+        run: '"$RUNNER_TEMP/docs-venv/bin/zensical" build --clean'
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
