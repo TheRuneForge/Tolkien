@@ -10,6 +10,13 @@
   "rangeStrategy": "bump",
   "packageRules": [
     {
+      "description": "Wait for new releases to age before updating, so that a compromised release is not taken at once",
+      "matchPackageNames": [
+        "*"
+      ],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Group non-breaking dependency updates",
       "matchUpdateTypes": [
         "minor",
@@ -28,15 +35,16 @@
         "rustc",
         "cargo"
       ],
-      "enabled": false
+      "enabled": false,
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "Workflow actions are referenced by tag and pinned by actions.lock; a commit SHA in a workflow fails at startup where the lockfile is required",
       "matchManagers": [
         "github-actions"
       ],
-      "pinDigests": false
+      "pinDigests": false,
+      "minimumReleaseAge": "7 days"
     }
-  ],
-  "minimumReleaseAge": "7 days"
+  ]
 }
