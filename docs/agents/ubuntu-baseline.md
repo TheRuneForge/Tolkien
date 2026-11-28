@@ -15,7 +15,7 @@ The repository follows the latest Ubuntu LTS and takes its toolchains from the U
 
 ## Why
 
-Within an Ubuntu release the package list is frozen. Ubuntu publishes only maintenance and security updates for it (`<release>-updates` and `<release>-security`), not new major versions. So installing an unversioned package gives the version series that release shipped, and only fixes for it afterwards. On 26.04 that is Rust 1.93 and Python 3.14.
+Within an Ubuntu release the packages change only through the updates that Ubuntu publishes for that release (`<release>-updates` and `<release>-security`). For most toolchain packages that means fixes within the series the release shipped. It is not frozen for every package: Ubuntu also moves some forward inside an LTS. In 22.04 the unversioned `python3` went from 3.10.4 to 3.10.6 and the unversioned `rustc` from 1.58.1 to 1.75.0 in `jammy-updates`. So an unversioned package gives the series the release shipped plus whatever Ubuntu publishes for that release afterwards, which is what `apt update && apt upgrade` installs, and the code has to tolerate that. On 26.04 that is Rust 1.93 and Python 3.14.
 
 The same command keeps working when the release changes. When GitHub moves the `ubuntu-latest` label to the next LTS, the unversioned packages resolve to that release's series without any edit. A version pin would not: `rustc=1.93.*` stops existing on the next LTS and the build fails at the moment the label moves, on GitHub's schedule and not through a pull request.
 
@@ -25,7 +25,7 @@ There is a window of roughly six months between Ubuntu publishing a new LTS and 
 
 The only updates the toolchains take are the ones Ubuntu publishes for the release: maintenance and security fixes from `<release>-updates` and `<release>-security`. That is what `apt update && apt upgrade` and unattended-upgrades install. Renovate does not manage them.
 
-Every CI run starts with `apt-get update` and installs the packages, so it gets the newest fix available at that moment. Runners are ephemeral, so there is nothing to patch in place and no unattended-upgrades daemon is needed. CI does not run a general `apt-get upgrade`: the runner image has third-party APT sources, and a general upgrade would take updates from them as well. Instead `ubuntu-toolchain.sh` checks after the install that every package came from the Ubuntu archive, and fails if it did not.
+Every CI run starts with `apt-get update` and installs the packages, so it gets the newest fix available at that moment. Runners are ephemeral, so there is nothing to patch in place and no unattended-upgrades daemon is needed. CI does not run a general `apt-get upgrade`: the runner image has third-party APT sources, and a general upgrade would take updates from them as well. Instead `ubuntu-toolchain.sh` checks after the install which sources APT prefers for each installed package (the highest priority `apt-cache policy` lists for that version) and fails unless every one of them has `Origin: Ubuntu` in its Release file. It recognises the origin from the Release file and not from the URL, because the runner reaches the archive through `mirror+file:/etc/apt/apt-mirrors.txt`, and because a third-party source can have `ubuntu` in its URL. It checks what APT would take according to `apt-cache policy`, not the bytes that `dpkg` unpacked; a source that ties with Ubuntu on priority fails the check.
 
 A new LTS is not a maintenance update. It arrives when GitHub moves `ubuntu-latest`.
 

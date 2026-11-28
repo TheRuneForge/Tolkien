@@ -4,19 +4,16 @@
 //! series on their own when GitHub moves `ubuntu-latest`.
 
 use std::fs;
-use std::path::{Path, PathBuf};
 
-fn root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-}
-
-fn read(path: impl AsRef<Path>) -> String {
-    fs::read_to_string(root().join(path)).expect("file should be readable")
+// Cargo runs integration tests with the package root as the working directory, so
+// the paths below are fixed, relative to the repository.
+fn read(path: &str) -> String {
+    fs::read_to_string(path).expect("file should be readable")
 }
 
 fn workflows() -> Vec<(String, String)> {
     let mut found = Vec::new();
-    for entry in fs::read_dir(root().join(".github/workflows")).expect("workflows directory") {
+    for entry in fs::read_dir(".github/workflows").expect("workflows directory") {
         let path = entry.expect("directory entry").path();
         let name = path
             .file_name()
@@ -99,6 +96,10 @@ fn the_toolchain_script_only_accepts_packages_from_the_ubuntu_archive() {
     let script = read(".github/scripts/ubuntu-toolchain.sh");
     assert!(script.contains("apt-get update"));
     assert!(script.contains("was not installed from the Ubuntu archive"));
+    assert!(
+        script.contains("highest priority") || script.contains("top = priority"),
+        "the source APT prefers decides, not any source of the version"
+    );
     assert!(
         script.contains("o=Ubuntu"),
         "sources are recognised by Origin: the runner reaches the archive through mirror+file:, so the URI says nothing"

@@ -8,6 +8,7 @@ on:
       - "zensical.toml"
       - "requirements-docs.txt"
       - ".github/workflows/docs.yml"
+      - ".github/scripts/ubuntu-toolchain.sh"
   pull_request:
     branches: [main]
     paths:
@@ -15,6 +16,7 @@ on:
       - "zensical.toml"
       - "requirements-docs.txt"
       - ".github/workflows/docs.yml"
+      - ".github/scripts/ubuntu-toolchain.sh"
   workflow_dispatch:
 
 permissions:
