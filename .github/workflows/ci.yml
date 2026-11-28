@@ -39,7 +39,7 @@ jobs:
 
       - name: Install cargo-nextest
         shell: bash
-        run: curl -LsSf "https://get.nexte.st/${NEXTEST_VERSION}/linux" | tar zxf - -C "${CARGO_HOME:-$HOME/.cargo}/bin"
+        run: curl --proto "=https" --tlsv1.2 -LsSf "https://get.nexte.st/${NEXTEST_VERSION}/linux" | tar zxf - -C "${CARGO_HOME:-$HOME/.cargo}/bin"
 
       - name: Run tests
         id: tests
