@@ -6,8 +6,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+/// Cargo runs integration tests with the package root as working directory, so
+/// relative paths need no environment-derived base.
 fn root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+    PathBuf::from(".")
 }
 
 fn read(path: impl AsRef<Path>) -> String {
