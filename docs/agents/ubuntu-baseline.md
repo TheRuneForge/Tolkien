@@ -62,7 +62,7 @@ Add a tool to this list only when it is genuinely missing from the Ubuntu archiv
 ## Things that go wrong
 
 - **The runner image has its own Rust and Python earlier on `PATH`** (`~/.cargo/bin` from rustup, the tool cache). The script appends `/usr/bin` to `GITHUB_PATH` so the packages it installs win. Keep that, and check the version in a step if you depend on it.
-- **Actions pinned by commit SHA fail at startup** where the organization requires `actions.lock`. Reference actions by tag and let the lockfile pin them. Renovate is configured not to pin digests for that reason.
+- **Reference actions by tag, not by commit SHA.** `gh actions-lock` rewrites a SHA in `uses:` to the tag and keeps the SHA in `actions.lock`. GitHub's documentation says SHA pinning in workflow files is no longer necessary with a lockfile, and that a lockfile satisfies the "Require actions to be pinned to a full-length commit SHA" policy for onboarded workflows. A `uses:` line that does carry a SHA needs a lock entry keyed by that SHA, which the tool does not write when a tag exists, so such a workflow fails at startup. Renovate is configured not to pin digests for that reason (`config:best-practices` would otherwise replace tags with SHAs).
 
 ## When the runner moves to the next LTS
 
