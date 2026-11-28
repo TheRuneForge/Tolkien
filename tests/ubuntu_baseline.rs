@@ -99,6 +99,10 @@ fn the_toolchain_script_only_accepts_packages_from_the_ubuntu_archive() {
     let script = read(".github/scripts/ubuntu-toolchain.sh");
     assert!(script.contains("apt-get update"));
     assert!(script.contains("was not installed from the Ubuntu archive"));
+    assert!(
+        script.contains("o=Ubuntu"),
+        "sources are recognised by Origin: the runner reaches the archive through mirror+file:, so the URI says nothing"
+    );
 }
 
 #[test]

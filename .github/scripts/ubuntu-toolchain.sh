@@ -33,18 +33,29 @@ sudo=
 $sudo apt-get update
 $sudo apt-get install --yes --no-install-recommends "$@"
 
+# The sources whose Release file says Origin: Ubuntu, as "<uri> <suite>/<component>
+# <arch> Packages". The URI is not enough to recognise them: the runner image
+# reaches the Ubuntu archive through a mirror list (mirror+file:...).
+ubuntu_sources=$(mktemp)
+apt-cache policy | awk '
+  /^ +[0-9]+ / { source = $0; sub(/^ +[0-9]+ /, "", source); next }
+  /^ +release / { if ($0 ~ /[ ,]o=Ubuntu(,|$)/) print source }' >"$ubuntu_sources"
+
 for package in "$@"; do
   installed=$(dpkg-query --showformat='${Version}' --show "$package")
   # apt-cache policy lists the sources of the installed version below its line.
   if ! apt-cache policy "$package" | awk -v v="$installed" '
+      FNR == NR { ubuntu[$0] = 1; next }
       $1 == "***" && $2 == v { listing = 1; next }
-      listing && /^ {8}[0-9]+ / { if ($0 ~ /ubuntu/) found = 1; next }
+      listing && /^ {8}[0-9]+ / { source = $0; sub(/^ +[0-9]+ /, "", source); if (source in ubuntu) found = 1; next }
       listing { listing = 0 }
-      END { exit !found }'; then
+      END { exit !found }' "$ubuntu_sources" -; then
     echo "$package $installed was not installed from the Ubuntu archive." >&2
+    apt-cache policy "$package" >&2
     exit 1
   fi
 done
+rm -f "$ubuntu_sources"
 
 # The runner image ships its own toolchains earlier on PATH; the packages
 # installed here must win.
