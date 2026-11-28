@@ -10,8 +10,7 @@ pub const NAME: &str = "Tolkien";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// A short description of the application.
-pub const DESCRIPTION: &str =
-    "Adaptive, modular document interpretation and rendering engine";
+pub const DESCRIPTION: &str = "Adaptive, modular document interpretation and rendering engine";
 
 #[cfg(test)]
 mod tests {
