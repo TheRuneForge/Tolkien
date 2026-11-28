@@ -16,23 +16,26 @@ fn read(path: impl AsRef<Path>) -> String {
     fs::read_to_string(root().join(path)).expect("file should be readable")
 }
 
+/// Every workflow file. The list is explicit so that file contents are never
+/// read through a path taken from a directory listing; the last test in this
+/// file fails when a workflow is added or removed without updating it.
+const WORKFLOWS: [&str; 4] = [
+    "ci.yml",
+    "docs.yml",
+    "release-please.yml",
+    "security-alert-issues.yml",
+];
+
 fn workflows() -> Vec<(String, String)> {
-    let mut found = Vec::new();
-    for entry in fs::read_dir(root().join(".github/workflows")).expect("workflows directory") {
-        let path = entry.expect("directory entry").path();
-        let name = path
-            .file_name()
-            .expect("file name")
-            .to_string_lossy()
-            .into_owned();
-        if name.ends_with(".yml") || name.ends_with(".yaml") {
-            found.push((
-                name,
-                fs::read_to_string(&path).expect("workflow should be readable"),
-            ));
-        }
-    }
-    found
+    WORKFLOWS
+        .iter()
+        .map(|name| {
+            (
+                (*name).to_string(),
+                read(format!(".github/workflows/{name}")),
+            )
+        })
+        .collect()
 }
 
 /// Package arguments of every `ubuntu-toolchain.sh` call in the workflows.
@@ -180,4 +183,16 @@ fn the_agent_documentation_is_not_published_on_the_site() {
         read("zensical.toml").contains("exclude_docs = \"agents/\""),
         "docs/agents is written for coding agents and must stay out of the site"
     );
+}
+
+#[test]
+fn the_workflow_list_matches_the_workflows_directory() {
+    let mut listed: Vec<String> = fs::read_dir(root().join(".github/workflows"))
+        .expect("workflows directory")
+        .map(|entry| entry.expect("directory entry").file_name())
+        .map(|name| name.to_string_lossy().into_owned())
+        .filter(|name| name.ends_with(".yml") || name.ends_with(".yaml"))
+        .collect();
+    listed.sort();
+    assert_eq!(listed, WORKFLOWS, "update WORKFLOWS");
 }
