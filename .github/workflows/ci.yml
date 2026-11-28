@@ -24,7 +24,7 @@ jobs:
       NEXTEST_VERSION: "0.9.152"
     steps:
       - name: Check out source
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install stable Rust
         uses: dtolnay/rust-toolchain@stable
@@ -47,7 +47,7 @@ jobs:
 
       - name: Mergify Test Engine Upload
         if: (success() || failure()) && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && hashFiles('target/nextest/ci/junit.xml') != ''
-        uses: mergifyio/gha-mergify-ci@v30
+        uses: mergifyio/gha-mergify-ci@2c07ded2622520933bc1f16ba49c9a626d6d90ac # v30
         with:
           report_path: target/nextest/ci/junit.xml
           test_step_outcome: ${{ steps.tests.outcome }}
