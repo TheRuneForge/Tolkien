@@ -123,17 +123,28 @@ fn rust_comes_with_all_four_packages_ubuntu_splits_it_into() {
 }
 
 #[test]
-fn renovate_leaves_toolchains_to_apt_and_pins_action_digests() {
-    let renovate = read("renovate.json");
+fn dependabot_updates_actions_and_leaves_toolchains_to_apt() {
     assert!(
-        renovate.contains("\"rustc\""),
-        "toolchains must be excluded from Renovate"
+        !root().join("renovate.json").exists(),
+        "Dependabot is the only dependency tool"
     );
+    let dependabot = read(".github/dependabot.yml");
+    for ecosystem in ["github-actions", "cargo", "pip"] {
+        assert!(
+            dependabot.contains(&format!("package-ecosystem: {ecosystem}")),
+            "dependabot.yml has no {ecosystem} ecosystem"
+        );
+    }
     assert!(
-        renovate.contains("helpers:pinGitHubActionDigests"),
-        "actions are pinned by commit SHA"
+        dependabot.contains("cooldown:"),
+        "new releases wait before they are proposed"
     );
-    assert!(!renovate.contains("\"pinDigests\": false"));
+    for toolchain in ["apt", "rustc", "nodejs", "python3"] {
+        assert!(
+            !dependabot.contains(&format!("package-ecosystem: {toolchain}")),
+            "toolchains come from the Ubuntu archive"
+        );
+    }
 }
 
 #[test]

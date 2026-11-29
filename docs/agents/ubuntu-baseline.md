@@ -1,6 +1,6 @@
 # Ubuntu LTS baseline
 
-This page is for coding agents and maintainers. It explains how the repository gets its toolchains, and why. Read it before you touch a runner label, a toolchain install or the Renovate rules.
+This page is for coding agents and maintainers. It explains how the repository gets its toolchains, and why. Read it before you touch a runner label, a toolchain install or the Dependabot configuration.
 
 ## The rule
 
@@ -23,7 +23,7 @@ There is a window of roughly six months between Ubuntu publishing a new LTS and 
 
 ## How updates arrive
 
-The only updates the toolchains take are the ones Ubuntu publishes for the release: maintenance and security fixes from `<release>-updates` and `<release>-security`. That is what `apt update && apt upgrade` and unattended-upgrades install. Renovate does not manage them.
+The only updates the toolchains take are the ones Ubuntu publishes for the release: maintenance and security fixes from `<release>-updates` and `<release>-security`. That is what `apt update && apt upgrade` and unattended-upgrades install. Dependabot does not manage them: `.github/dependabot.yml` has no ecosystem for them.
 
 Every CI run starts with `apt-get update` and installs the packages, so it gets the newest fix available at that moment. Runners are ephemeral, so there is nothing to patch in place and no unattended-upgrades daemon is needed. CI does not run a general `apt-get upgrade`: the runner image has third-party APT sources, and a general upgrade would take updates from them as well. Instead `ubuntu-toolchain.sh` checks after the install that every package came from the Ubuntu archive, and fails if it did not.
 
@@ -51,7 +51,7 @@ Ubuntu's Rust has no `rustup`. `rustc`, `cargo`, `rustfmt` and `rust-clippy` are
 
 ## What is not from Ubuntu
 
-Some tools are not in the Ubuntu archive. They keep their own pinned install and their own update flow in Renovate:
+Some tools are not in the Ubuntu archive. They keep their own pinned install and their own update flow in Dependabot:
 
 - zensical and its theme, installed with `pip` into a virtual environment. Ubuntu's Python refuses `pip install` outside one (PEP 668).
 - Cargo tools that are not packaged, such as `cargo-nextest`.
@@ -62,7 +62,7 @@ Add a tool to this list only when it is genuinely missing from the Ubuntu archiv
 ## Things that go wrong
 
 - **The runner image has its own Rust and Python earlier on `PATH`** (`~/.cargo/bin` from rustup, the tool cache). The script appends `/usr/bin` to `GITHUB_PATH` so the packages it installs win. Keep that, and check the version in a step if you depend on it.
-- **Pin actions by commit SHA and keep `actions.lock` in step.** Write `uses: owner/repo@<40-character sha> # vX.Y.Z` and regenerate the lockfile with `gh actions-lock --no-narrow`. Without `--no-narrow` the tool rewrites the SHA to its tag, which Semgrep reports as a mutable tag. The lockfile then holds an entry keyed by the same SHA (the tag is its `ref`), which is what lets the workflow start; a SHA line without such an entry fails at startup. The SHA in the file is the reviewable receipt, the lockfile is the check GitHub makes at run time. Renovate pins digests (`helpers:pinGitHubActionDigests`) and runs the lock tool with `--no-narrow` itself.
+- **Pin actions by commit SHA and keep `actions.lock` in step.** Write `uses: owner/repo@<40-character sha> # vX.Y.Z` and regenerate the lockfile with `gh actions-lock --no-narrow`. Without `--no-narrow` the tool rewrites the SHA to its tag, which Semgrep reports as a mutable tag. The lockfile then holds an entry keyed by the same SHA (the tag is its `ref`), which is what lets the workflow start; a SHA line without such an entry fails at startup. The SHA in the file is the reviewable receipt, the lockfile is the check GitHub makes at run time. Dependabot updates the SHA and its version comment when it bumps an action; check that `actions.lock` followed (`gh actions-lock --verify-local`) and regenerate it with `--no-narrow` if it did not.
 
 ## When the runner moves to the next LTS
 
