@@ -3,7 +3,7 @@
 ## Toolchains
 
 - Toolchains come from the Ubuntu APT repositories of `ubuntu-latest`, as unversioned packages, so the repository follows the Ubuntu LTS. Do not pin versions, name versioned packages or use `setup-*` or `rust-toolchain` actions for them.
-- Read `docs/agents/ubuntu-baseline.md` before changing a runner label, a toolchain install or the Renovate rules.
+- Read `docs/agents/ubuntu-baseline.md` before changing a runner label, a toolchain install or the Dependabot configuration.
 
 ## Evidence-based review, CI, and conflict investigation
 
