@@ -19,12 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install stable Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      - name: Install Rust from Ubuntu APT
+        run: sh .github/scripts/ubuntu-toolchain.sh rustc cargo rustfmt rust-clippy
 
       - name: Check formatting
         run: cargo fmt --all -- --check

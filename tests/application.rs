@@ -8,8 +8,7 @@ fn executable_reports_application_identity() {
 
     assert!(output.status.success());
 
-    let stdout = String::from_utf8(output.stdout)
-        .expect("Tolkien output should be valid UTF-8");
+    let stdout = String::from_utf8(output.stdout).expect("Tolkien output should be valid UTF-8");
 
     assert!(stdout.starts_with("Tolkien v"));
     assert!(stdout.contains("Adaptive, modular document interpretation"));
