@@ -35,7 +35,7 @@ Public repositories keep details out of the issue: a Dependabot issue carries on
 
 ## Dependencies
 
-Renovate (`renovate.json`) updates Cargo dependencies and workflow actions. It pins every action by commit SHA (`helpers:pinGitHubActionDigests`) and keeps toolchains out of its scope (see `docs/agents/ubuntu-baseline.md`).
+Dependabot (`.github/dependabot.yml`) updates the Cargo dependencies, the documentation tools and the workflow actions. It runs weekly, waits 7 days after a release (cooldown), groups minor and patch updates, labels the pull requests `dependencies`, assigns the owner and writes `chore(deps)` commits, which Release Please reads as conventional commits. Toolchains are not an ecosystem: they come from the Ubuntu archive (see `docs/agents/ubuntu-baseline.md`). Dependabot cannot enable auto-merge here (that needs `pull_request_target`, which is switched off), so the owner merges its pull requests through the queue. After a bump of an action, check that `actions.lock` followed with `gh actions-lock --verify-local`.
 Release Please (`release-please.yml`) maintains the release pull request; its commits follow Conventional Commits (see `CONTRIBUTING.md`).
 
 ## Workflow pins
