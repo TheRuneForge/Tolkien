@@ -177,7 +177,8 @@ fn every_action_is_pinned_by_sha_with_a_version_comment_and_is_in_the_lockfile()
                 "{file}: {line} lacks a version comment"
             );
             let repo: Vec<&str> = name.split('/').take(2).collect();
-            let key = format!("'{}@{sha}'", repo.join("/"));
+            // The lockfile stores owner and repository in lower case, GitHub does not care.
+            let key = format!("'{}@{sha}'", repo.join("/").to_lowercase());
             assert!(lock.contains(&key), "{key} is missing from actions.lock");
         }
     }
