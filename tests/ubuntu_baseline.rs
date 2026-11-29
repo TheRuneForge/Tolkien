@@ -19,9 +19,11 @@ fn read(path: impl AsRef<Path>) -> String {
 /// Every workflow file. The list is explicit so that file contents are never
 /// read through a path taken from a directory listing; the last test in this
 /// file fails when a workflow is added or removed without updating it.
-const WORKFLOWS: [&str; 4] = [
+const WORKFLOWS: [&str; 6] = [
+    "assign.yml",
     "ci.yml",
     "docs.yml",
+    "labeler.yml",
     "release-please.yml",
     "security-alert-issues.yml",
 ];
