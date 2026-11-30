@@ -38,7 +38,7 @@ The initial executable prints the application name and version. This is a starti
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
 
-Actions are pinned by commit SHA and recorded in `.github/workflows/actions.lock`. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
+Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
 
 ## Documentation
 
