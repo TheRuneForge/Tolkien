@@ -23,7 +23,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Rust from Ubuntu APT
-        run: sh .github/scripts/ubuntu-toolchain.sh rustc cargo rustfmt rust-clippy
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends --allow-downgrades \
+            rustc=1.93.1ubuntu1 \
+            rustc-1.93=1.93.1+dfsg-0ubuntu6 \
+            cargo=1.93.1ubuntu1 \
+            cargo-1.93=1.93.1+dfsg-0ubuntu6 \
+            rustfmt=1.93.1ubuntu1 \
+            rustfmt-1.93=1.93.1+dfsg-0ubuntu6 \
+            rust-clippy=1.93.1ubuntu1 \
+            rust-1.93-clippy=1.93.1+dfsg-0ubuntu6
+          echo /usr/bin >> "$GITHUB_PATH"
 
       - name: Check formatting
         run: cargo fmt --all -- --check

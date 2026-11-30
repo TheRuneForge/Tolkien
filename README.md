@@ -25,9 +25,9 @@ The initial executable prints the application name and version. This is a starti
 ## Repository layout
 
 - `src/lib.rs` is the library crate: the application name, version and description. `src/main.rs` is the executable that prints them.
-- `tests/application.rs` tests the executable; `tests/ubuntu_baseline.rs` checks that the workflows and the Dependabot configuration follow the Ubuntu LTS baseline.
+- `tests/application.rs` tests the executable.
 - `docs/` is the documentation site. `docs/agents/` holds notes for coding agents and is not published.
-- `.github/` holds the workflows below, `CODEOWNERS` and the toolchain script that the workflows call.
+- `.github/` holds the workflows below, and `CODEOWNERS`.
 
 ## Continuous integration
 
