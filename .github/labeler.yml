@@ -15,8 +15,7 @@ documentation:
           - 'docs/**'
           - '*.md'
           - 'sv/**'
-          - 'zensical.toml'
-          - 'requirements-docs.txt'
+          - 'mkdocs.yml'
 
 ci:
   - changed-files:

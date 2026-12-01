@@ -5,12 +5,14 @@ This page is for coding agents and maintainers. Read it before you change a runn
 ## The rule
 
 - Every job on Linux runs on `ubuntu-latest`, which is Ubuntu 26.04 LTS (Resolute Raccoon, released April 2026). Do not write a fixed label such as `ubuntu-26.04`.
-- A package a workflow installs comes from the Ubuntu archive at the exact version Ubuntu 26.04 shipped with. The version is written in the `apt-get install` command of the workflow (`package=version`) and listed in the table below. Nothing else installs, checks or updates these packages: no script, no test, no bot.
-- Only the named packages are frozen. What they depend on is resolved by apt from the archive as it is when the job runs, including the archive's security updates. `--allow-downgrades` is in the command because the runner image can already hold a newer version of a pinned package, and the pin has to win.
+- A workflow installs only APT packages from the Ubuntu archive. No `pip`, no `npm`, no downloaded binaries, no container images, and no toolchain actions. The only other things a workflow uses are the GitHub-hosted actions pinned by commit SHA (checkout, labeler, Pages, Release Please and similar). They are not installed on the runner as packages.
+- A package is pinned to the Ubuntu major.minor version, written with a wildcard in the `apt-get install` command (`package=X.Y.*`) and listed in the table below. The revision after that (the patch level and the Ubuntu revision, such as `ubuntu0.2`) floats: a job takes the newest one that `resolute`, `resolute-updates` and `resolute-security` offer, which is what unattended upgrades would take on a machine. Nothing else installs, checks or updates these packages: no script, no test, no bot.
+- What the pinned packages depend on is resolved by apt from the archive as it is when the job runs, including the archive's security updates. `--allow-downgrades` is in the command because the runner image can already hold a newer version of a pinned package, and the pin has to win.
 - `-o Acquire::Retries=3` makes apt retry a download that fails. Without it a single dropped connection to the archive fails the job (it did, on `security.ubuntu.com`).
 - `echo /usr/bin >> "$GITHUB_PATH"` makes the installed programs come before the toolchains the runner image ships itself.
 - Do not use `setup-node`, `setup-python`, `dtolnay/rust-toolchain` or similar actions for a toolchain.
-- Dependabot does not manage these packages: `.github/dependabot.yml` has no ecosystem for them.
+- Dependabot does not manage these packages: it has no APT ecosystem. It updates the Cargo dependencies and the workflow actions (`.github/dependabot.yml`).
+- The code must build with the pinned toolchain: `rust-version` in `Cargo.toml` is the pinned Rust major.minor (1.93), and edition 2024 needs at least 1.85.
 
 ## Reference: what Ubuntu says is new in 26.04
 
@@ -24,29 +26,21 @@ For the exact version of one package, use `https://packages.ubuntu.com/resolute/
 
 ## The packages
 
-Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/resolute-updates`, `dists/resolute-security`) on 2026-11-30 and installed together in an `ubuntu:26.04` container to check that they resolve. "Newest in updates" is the newest version in `resolute-updates` or `resolute-security` on that date; "none" means the archive has not changed the package since the release.
+Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/resolute-updates`, `dists/resolute-security`) on 2026-12-01. "Release version" is the version `resolute` shipped with. "Newest in updates" is the newest version in `resolute-updates` or `resolute-security` on that date; "none" means the archive has not changed the package since the release.
 
-| Package | Pinned (26.04 release) | During the LTS | Component | Newest in updates | Installed by |
-|---|---|---|---|---|---|
-| `python3` | `3.14.3-0ubuntu2` | `3.14.3-xx` | main | none | `docs.yml` |
-| `python3.14` | `3.14.4-1` | `3.14.4-xx` | main | `3.14.4-1ubuntu0.2` | `docs.yml` |
-| `python3.14-minimal` | `3.14.4-1` | `3.14.4-xx` | main | `3.14.4-1ubuntu0.2` | `docs.yml` |
-| `libpython3.14-minimal` | `3.14.4-1` | `3.14.4-xx` | main | `3.14.4-1ubuntu0.2` | `docs.yml` |
-| `libpython3.14-stdlib` | `3.14.4-1` | `3.14.4-xx` | main | `3.14.4-1ubuntu0.2` | `docs.yml` |
-| `python3-venv` | `3.14.3-0ubuntu2` | `3.14.3-xx` | universe | none | `docs.yml` |
-| `python3.14-venv` | `3.14.4-1` | `3.14.4-xx` | universe | `3.14.4-1ubuntu0.2` | `docs.yml` |
-| `rustc` | `1.93.1ubuntu1` | `1.93.1ubuntuxx` | main | none | `ci.yml` |
-| `rustc-1.93` | `1.93.1+dfsg-0ubuntu6` | `1.93.1+dfsg-xx` | main | none | `ci.yml` |
-| `cargo` | `1.93.1ubuntu1` | `1.93.1ubuntuxx` | main | none | `ci.yml` |
-| `cargo-1.93` | `1.93.1+dfsg-0ubuntu6` | `1.93.1+dfsg-xx` | main | none | `ci.yml` |
-| `rustfmt` | `1.93.1ubuntu1` | `1.93.1ubuntuxx` | universe | none | `ci.yml` |
-| `rustfmt-1.93` | `1.93.1+dfsg-0ubuntu6` | `1.93.1+dfsg-xx` | universe | none | `ci.yml` |
-| `rust-clippy` | `1.93.1ubuntu1` | `1.93.1ubuntuxx` | universe | none | `ci.yml` |
-| `rust-1.93-clippy` | `1.93.1+dfsg-0ubuntu6` | `1.93.1+dfsg-xx` | universe | none | `ci.yml` |
+| Package | Pin | Release version | Component | Installed by |
+|---|---|---|---|---|
+| `mkdocs` | `1.6.*` | `1.6.1+dfsg1-2` | universe | `docs.yml` |
+| `rustc` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
+| `rustc-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | main | `ci.yml` |
+| `cargo` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
+| `cargo-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | main | `ci.yml` |
+| `rustfmt` | `1.93.*` | `1.93.1ubuntu1` | universe | `ci.yml` |
+| `rustfmt-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | universe | `ci.yml` |
+| `rust-clippy` | `1.93.*` | `1.93.1ubuntu1` | universe | `ci.yml` |
+| `rust-1.93-clippy` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | universe | `ci.yml` |
 
-In the "During the LTS" column `xx` is the Ubuntu revision, the part after the last hyphen. Updates in `-updates` and `-security` change that part: for these packages in 24.04, over two and a half years, only the revision changed (`python3.12` 3.12.3-1 to 3.12.3-1ubuntu0.17, `rustc` 1.75.0 revision 7 to 7.4), and in 26.04 so far `python3.14` went from 3.14.4-1 to 3.14.4-1ubuntu0.2. The part before the hyphen is the upstream version, and for these packages it has not changed. That is what has been observed, not a promise: other packages do get new upstream versions in updates (OpenJDK 21.0.3 to 21.0.13.1 in 24.04, `golang-1.26-go` 1.26.0 to 1.26.8 in 26.04).
-
-`python3`, `rustc`, `cargo`, `rustfmt` and `rust-clippy` hold no program themselves: they depend on the package that does (`python3.14`, `rustc-1.93`, `cargo-1.93`, `rustfmt-1.93`, `rust-1.93-clippy`). Those are pinned too, so the pin freezes the program and not only the name. `nodejs` holds its program itself.
+`rustc`, `cargo`, `rustfmt` and `rust-clippy` hold no program themselves: they depend on the package that does (`rustc-1.93`, `cargo-1.93`, `rustfmt-1.93`, `rust-1.93-clippy`). Those are pinned too, so the pin holds the compiler version and not only the name. `mkdocs` brings its Python dependencies from the archive; they are not pinned.
 
 ## How Ubuntu changes a release
 
@@ -71,11 +65,12 @@ So within a release the upstream version of these packages does not change. What
 
 ## What a pin means here
 
-- A pinned package stays at the release version. A fix that Ubuntu publishes later is not taken until the version in the workflow is changed. Today that concerns one package family: `python3.14` is pinned to 3.14.4-1 while the archive holds 3.14.4-1ubuntu0.2 with a security fix. The workflows run the release version.
-- The packages the pinned ones depend on are not frozen (libraries, the C library, OpenSSL). They follow the archive, including its security updates.
+- A pinned package stays on its major.minor version for the life of the release. A new patch release or Ubuntu revision that the archive publishes is taken on the next job run. A new major.minor (for example Rust 1.94) is never taken until the pin is changed.
+- The packages the pinned ones depend on follow the archive, including its security updates.
+- A tool that is not in the Ubuntu archive is not used. That is why the documentation is built with MkDocs and the repository has no Semgrep workflow: neither Zensical nor Semgrep is an APT package on 26.04.
 
 ## Changing a version
 
-- **Within 26.04.** Look up the version, change it in every `apt-get install` command that names the package and in the table above, in the same pull request. Packages that Ubuntu builds together are changed together: the whole `python3.14` family (`python3.14`, `python3.14-minimal`, `libpython3.14-minimal`, `libpython3.14-stdlib`, `python3.14-venv`) takes the same version, and so do `rustc-1.93`, `cargo-1.93`, `rustfmt-1.93` and `rust-1.93-clippy`; a pin on only one of them makes `apt-get install` fail. The version is on `https://packages.ubuntu.com/resolute-updates/<package>` (or `resolute-security`), in `apt-cache policy <package>` on a 26.04 machine, or in `http://archive.ubuntu.com/ubuntu/dists/resolute-updates/<main|universe>/binary-amd64/Packages.gz`.
-- **A new release.** When GitHub moves `ubuntu-latest` to the next LTS, the pinned versions do not exist there and `apt-get install` fails. That failure is the signal. Look up the versions in the new release the same way, change the pins and this page.
+- **Within 26.04.** Look up the major.minor in the archive, change it in every `apt-get install` command that names the package and in the table above, in the same pull request. Packages that Ubuntu builds together take the same major.minor: `rustc`, `rustc-1.93`, `cargo`, `cargo-1.93`, `rustfmt`, `rustfmt-1.93`, `rust-clippy` and `rust-1.93-clippy`; a pin on only one of them makes `apt-get install` fail or mixes compiler versions. Change `rust-version` in `Cargo.toml` with them. The version is on `https://packages.ubuntu.com/resolute-updates/<package>` (or `resolute-security`), in `apt-cache policy <package>` on a 26.04 machine, or in `http://archive.ubuntu.com/ubuntu/dists/resolute-updates/<main|universe>/binary-amd64/Packages.gz`.
+- **A new release.** When GitHub moves `ubuntu-latest` to the next LTS, a pinned major.minor may not exist there and `apt-get install` fails. That failure is the signal. Look up the versions in the new release the same way, change the pins, `rust-version` and this page.
 - Nothing checks the pins automatically.

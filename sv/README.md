@@ -45,15 +45,14 @@ Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda mer
 
 ## Dokumentation
 
-Projektets dokumentation byggs med [Zensical](https://zensical.org/).
+Projektets dokumentation byggs med [MkDocs](https://www.mkdocs.org/), installerat från Ubuntus arkiv.
 
 ```sh
-python3 -m venv .venv-docs
-.venv-docs/bin/pip install -r requirements-docs.txt
-.venv-docs/bin/zensical serve
+sudo apt-get install mkdocs
+mkdocs serve
 ```
 
-Sajten kan byggas lokalt med `zensical build --clean`. Ändringar i dokumentationen byggs i CI och publiceras på GitHub Pages från `main`.
+Sajten kan byggas lokalt med `mkdocs build --strict --clean`. Ändringar i dokumentationen byggs i CI och publiceras på GitHub Pages från `main`.
 
 ## Utvecklingsprinciper
 
