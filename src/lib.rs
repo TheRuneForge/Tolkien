@@ -9,8 +9,8 @@ pub const NAME: &str = "Tolkien";
 /// The package version supplied by Cargo at compile time.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-/// A short description of the application.
-pub const DESCRIPTION: &str = "Adaptive, modular document interpretation and rendering engine";
+/// A short description of the application, supplied by Cargo at compile time.
+pub const DESCRIPTION: &str = env!("CARGO_PKG_DESCRIPTION");
 
 #[cfg(test)]
 mod tests {

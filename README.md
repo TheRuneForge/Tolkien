@@ -45,8 +45,9 @@ Actions are pinned by commit SHA. Merging goes through GitHub's native merge que
 The project documentation is built with [Zensical](https://zensical.org/).
 
 ```sh
-python -m pip install -r requirements-docs.txt
-zensical serve
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
 The documentation site can be built locally with `zensical build --clean`. Changes to documentation are built in CI and deployed to GitHub Pages from `main`.

@@ -18,8 +18,9 @@ cargo build --all-targets --all-features
 Documentation can be previewed locally with:
 
 ```sh
-python -m pip install -r requirements-docs.txt
-zensical serve
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
 Build the documentation with `zensical build --clean`.
