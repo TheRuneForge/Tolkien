@@ -14,7 +14,7 @@ Repot innehåller för närvarande en minimal grund för ett Rust-program. Igenk
 
 ## Bygga och köra
 
-Kräver en stabil Rust-verktygskedja med Cargo.
+Kräver Rust 1.93 eller nyare med Cargo.
 
 ```sh
 cargo build

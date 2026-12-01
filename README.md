@@ -12,7 +12,7 @@ The repository currently contains a minimal Rust application foundation. Documen
 
 ## Build and run
 
-Requires a stable Rust toolchain with Cargo.
+Requires Rust 1.93 or newer with Cargo.
 
 ```sh
 cargo build
