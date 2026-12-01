@@ -42,7 +42,7 @@ jobs:
         run: test -s semgrep.sarif
       - name: Publish Semgrep SARIF
         id: publish_sarif
-        if: ${{ !cancelled() && steps.semgrep_scan.outcome == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false) }}
+        if: ${{ !cancelled() && steps.semgrep_scan.outcome == 'success' && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -84,3 +84,10 @@ jobs:
               "\($kind): \(.ruleId // "unknown") at \($where)"
             end
           ' "$SARIF_FILE"
+      # Semgrep exits 0 when it finds something, so the job has to fail on its own.
+      - name: Fail on Semgrep findings
+        if: ${{ !cancelled() && hashFiles('semgrep.sarif') != '' }}
+        run: |
+          count=$(jq '[.runs[].results[]? | select((.suppressions // []) | length == 0)] | length' semgrep.sarif)
+          echo "Unsuppressed Semgrep findings: ${count}"
+          test "${count}" -eq 0
