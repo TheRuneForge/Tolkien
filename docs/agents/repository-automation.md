@@ -4,9 +4,9 @@ What the repository does by itself, and what it needs from the owner. Read this 
 
 ## Merging
 
-- When a pull request is ready, enable auto-merge on it (`gh pr merge --auto --squash`). The queue updates the branch against `main`, runs the checks on the merge group and merges when everything is green.
+- When a pull request is ready, enable auto-merge on it (`gh pr merge --auto --squash`). The queue updates the branch against `main`, builds the merge group, runs the workflows that trigger on `merge_group` and merges it. The ruleset lists no required check (see below), so the queue does not wait for the result of `ci.yml`: a failing run does not stop the merge.
 - A pull request that changes `.github/workflows/`, the scripts they run in `.github/scripts/` or `.github/CODEOWNERS` itself needs a review by the owner named in `.github/CODEOWNERS`. Nothing else is covered, so other changes need no code-owner review.
-- The ruleset has no required status checks. `ci.yml` runs on `merge_group` only, and a required check that runs only there kept a pull request `blocked` before it could enter the queue. If a required check is wanted, the workflow must also run on `pull_request`.
+- The ruleset has a required-status-checks rule with no check listed. `ci.yml` runs on `merge_group` only, and a required check that runs only there kept a pull request `blocked` before it could enter the queue. If a required check is wanted, the workflow must also run on `pull_request`.
 - The ruleset lives in the repository settings, not in a file. A workflow that gates a merge must also trigger on `merge_group`, or the queue never sees its result.
 
 ## Labels
