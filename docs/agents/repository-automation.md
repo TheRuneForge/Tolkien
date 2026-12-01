@@ -6,7 +6,7 @@ What the repository does by itself, and what it needs from the owner. Read this 
 
 - When a pull request is ready, enable auto-merge on it (`gh pr merge --auto --squash`). The queue updates the branch against `main`, runs the checks on the merge group and merges when everything is green.
 - A pull request that changes `.github/workflows/`, the scripts they run in `.github/scripts/` or `.github/CODEOWNERS` itself needs a review by the owner named in `.github/CODEOWNERS`. Nothing else is covered, so other changes need no code-owner review.
-- The ruleset requires the checks `Format, lint, test, and build` (`ci.yml`) and `Semgrep SAST` (`security.yml`). Both are meant to run on `merge_group` only. Until it is confirmed, check on the first pull request that goes through the queue after the rule was added that both ran on the merge group (Actions, event `merge_group`). If a check did not run, the pull request waits in the queue forever: fix the trigger of that workflow in a new draft pull request, and remove this note once both have run.
+- The ruleset has no required status checks. `ci.yml` runs on `merge_group` only, and a required check that runs only there kept a pull request `blocked` before it could enter the queue. If a required check is wanted, the workflow must also run on `pull_request`.
 - The ruleset lives in the repository settings, not in a file. A workflow that gates a merge must also trigger on `merge_group`, or the queue never sees its result.
 
 ## Labels
@@ -34,11 +34,9 @@ Public repositories keep details out of the issue: a Dependabot issue carries on
 
 ## Dependencies
 
-Dependabot (`.github/dependabot.yml`) updates the Cargo dependencies, the documentation tools and the workflow actions. It runs weekly, waits 7 days after a release (cooldown), groups minor and patch updates, labels the pull requests `dependencies`, assigns the owner and writes `chore(deps)` commits, which Release Please reads as conventional commits. Toolchains are not an ecosystem: they come from the Ubuntu archive (see `docs/agents/ubuntu-baseline.md`). Dependabot cannot enable auto-merge here (that needs `pull_request_target`, which is switched off), so the owner merges its pull requests through the queue.
+Dependabot (`.github/dependabot.yml`) updates the Cargo dependencies and the workflow actions. It runs weekly, waits 7 days after a release (cooldown), groups minor and patch updates, labels the pull requests `dependencies`, assigns the owner and writes `chore(deps)` commits, which Release Please reads as conventional commits. Dependabot has no APT ecosystem: the toolchain and the documentation tool come from the Ubuntu archive, pinned to a major.minor version (see `docs/agents/ubuntu-baseline.md`). Dependabot cannot enable auto-merge here (that needs `pull_request_target`, which is switched off), so the owner merges its pull requests through the queue.
 Release Please (`release-please.yml`) maintains the release pull request; its commits follow Conventional Commits (see `CONTRIBUTING.md`).
 
 ## Workflow pins
 
 Every action is pinned by commit SHA with the version in a comment.
-
-The Semgrep image in `security.yml` is pinned by digest. Dependabot does not read `docker run` in a workflow, so nothing updates it. The owner updates the digest by hand in the same pull request as any other change to that command, and at least when Semgrep publishes a new release.

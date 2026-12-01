@@ -12,7 +12,7 @@ The repository currently contains a minimal Rust application foundation. Documen
 
 ## Build and run
 
-Requires a stable Rust toolchain with Cargo.
+Requires Rust 1.93 or newer with Cargo.
 
 ```sh
 cargo build
@@ -43,15 +43,15 @@ Actions are pinned by commit SHA. Merging goes through GitHub's native merge que
 
 ## Documentation
 
-The project documentation is built with [Zensical](https://zensical.org/).
+The project documentation is built with [MkDocs](https://www.mkdocs.org/), installed from the Ubuntu archive.
 
 ```sh
-python3 -m venv .venv-docs
-.venv-docs/bin/pip install -r requirements-docs.txt
-.venv-docs/bin/zensical serve
+# Ubuntu 26.04; other releases ship another MkDocs version
+sudo apt-get install mkdocs=1.6.*
+mkdocs serve
 ```
 
-The documentation site can be built locally with `zensical build --clean`. Changes to documentation are built in CI and deployed to GitHub Pages from `main`.
+The documentation site can be built locally with `mkdocs build --strict --clean`. Changes to documentation are built in CI and deployed to GitHub Pages from `main`.
 
 ## Development principles
 
