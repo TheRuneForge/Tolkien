@@ -104,12 +104,14 @@ jobs:
             // Issues have no paths, and a pull request that no rule matches still needs
             // someone responsible, so both fall back to every listed owner.
             if (!isPull || !covered) everyOwner.forEach((name) => assignees.add(name));
-            if (subject.user && subject.user.type === "User") assignees.add(subject.user.login);
-            if (assignees.size === 0) return;
+            // The author goes first, so the limit of ten assignees never drops it.
+            const author = subject.user && subject.user.type === "User" ? subject.user.login : null;
+            const list = [...new Set([...(author ? [author] : []), ...assignees])];
+            if (list.length === 0) return;
 
             await github.rest.issues.addAssignees({
               owner,
               repo,
               issue_number: subject.number,
-              assignees: [...assignees].slice(0, 10),
+              assignees: list.slice(0, 10),
             });
