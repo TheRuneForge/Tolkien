@@ -1,0 +1,39 @@
+# Att bidra
+
+> Svensk kopia av [CONTRIBUTING.md](../CONTRIBUTING.md). Den engelska versionen gäller först.
+
+Tolkien utvecklas stegvis. Ändringar ska bevara en liten kärna och valideras mot konkreta dokumentvarianter i stället för att införa generella abstraktioner utan påvisat behov.
+
+## Lokala kontroller
+
+Kör följande innan du öppnar en pull request:
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+cargo build --all-targets --all-features
+```
+
+Dokumentationen kan förhandsgranskas lokalt med:
+
+```sh
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
+```
+
+Bygg dokumentationen med `zensical build --clean`.
+
+## Commit-meddelanden och semantisk versionering
+
+Använd [Conventional Commits](https://www.conventionalcommits.org/):
+
+- `feat:` för ny funktionalitet (SemVer minor).
+- `fix:` för buggrättningar (SemVer patch).
+- `feat!:` eller en annan typ med `!` för brytande ändringar (SemVer major).
+- `docs:`, `test:`, `refactor:`, `ci:` och `chore:` för övriga ändringar.
+
+En `BREAKING CHANGE:`-fotnot kan också deklarera en brytande ändring.
+
+Release Please läser commits som slagits ihop i `main`, underhåller en release-PR, uppdaterar Rust-paketets version och ändringslogg samt skapar en GitHub-release när release-PR:en slås ihop. Den publicerar inte projektet till crates.io.

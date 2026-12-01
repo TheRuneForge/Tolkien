@@ -40,3 +40,4 @@ Release Please (`release-please.yml`) maintains the release pull request; its co
 
 Every action is pinned by commit SHA with the version in a comment.
 
+The Semgrep image in `security.yml` is pinned by digest. Dependabot does not read `docker run` in a workflow, so nothing updates it. The owner updates the digest by hand in the same pull request as any other change to that command, and at least when Semgrep publishes a new release.
