@@ -18,7 +18,8 @@ cargo build --all-targets --all-features
 Dokumentationen kan förhandsgranskas lokalt med:
 
 ```sh
-sudo apt-get install mkdocs
+# Ubuntu 26.04; andra utgåvor har en annan MkDocs-version
+sudo apt-get install mkdocs=1.6.*
 mkdocs serve
 ```
 

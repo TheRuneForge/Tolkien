@@ -18,7 +18,8 @@ cargo build --all-targets --all-features
 Documentation can be previewed locally with:
 
 ```sh
-sudo apt-get install mkdocs
+# Ubuntu 26.04; other releases ship another MkDocs version
+sudo apt-get install mkdocs=1.6.*
 mkdocs serve
 ```
 

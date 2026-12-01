@@ -50,12 +50,11 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 4. **Main and Universe.** Packages in Main get standard security maintenance, for 26.04 until May 2031. Security coverage for Universe comes through Expanded Security Maintenance with Ubuntu Pro, until May 2036 ([Ubuntu release cycle](https://ubuntu.com/about/release-cycle)). The "Component" column says which packages here are Universe. Universe packages are not all left without updates: in 24.04 `python3-pip`, `python3-venv`, `rustfmt` and `rust-clippy` received them, while `nodejs`, `npm` and `pipx` received none.
 5. **Rust is delivered as versioned packages.** `rustc` is a thin package for the default version (1.93 on 26.04). Ubuntu lists 1.91, 1.92 and 1.93 as available on 26.04 ([Available Rust versions](https://ubuntu.com/developers/docs/reference/availability/rust)). A newer compiler arrives as a new package name (`rustc-1.9x`), not as a new version of `rustc`.
 
-What that looks like in practice, read from the archive on 2026-11-30:
+Examples of how Ubuntu changes a package within a release, read from the archive on 2026-11-30 (the Python rows are examples only; no workflow pins Python):
 
 | Release | Package | Release version | In updates and security |
 |---|---|---|---|
 | 26.04 (7 months old) | python3.14 | 3.14.4-1 | 3.14.4-1ubuntu0.2: the same upstream version with a security revision |
-| 26.04 | everything else in the table | see above | none |
 | 24.04 (2.5 years old) | python3 | 3.12.3-0ubuntu1 | 3.12.3-0ubuntu2.1: the same upstream version |
 | 24.04 | python3-pip | 24.0+dfsg-1ubuntu1 | 24.0+dfsg-1ubuntu1.3: the same upstream version |
 | 24.04 | rustc, cargo, rustfmt, rust-clippy | 1.75.0+dfsg0ubuntu1-0ubuntu7 | 1.75.0+dfsg0ubuntu1-0ubuntu7.4: the same upstream version |
@@ -67,7 +66,7 @@ So within a release the upstream version of these packages mostly does not chang
 
 - A pinned package stays on its major.minor version for the life of the release. A new patch release or Ubuntu revision that the archive publishes is taken on the next job run. A new major.minor (for example Rust 1.94) is never taken until the pin is changed.
 - The packages the pinned ones depend on follow the archive, including its security updates.
-- A tool that is not in the Ubuntu archive is not used. That is why the documentation is built with MkDocs and the repository has no Semgrep workflow: neither Zensical nor Semgrep is an APT package on 26.04.
+- A tool that is not in the Ubuntu archive is not used. That is why the documentation is built with MkDocs and the repository has no Semgrep workflow: neither Zensical nor Semgrep is in the Ubuntu 26.04 archive (checked in `dists/resolute` on 2026-12-01).
 
 ## Changing a version
 

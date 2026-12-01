@@ -46,7 +46,8 @@ Actions are pinned by commit SHA. Merging goes through GitHub's native merge que
 The project documentation is built with [MkDocs](https://www.mkdocs.org/), installed from the Ubuntu archive.
 
 ```sh
-sudo apt-get install mkdocs
+# Ubuntu 26.04; other releases ship another MkDocs version
+sudo apt-get install mkdocs=1.6.*
 mkdocs serve
 ```
 

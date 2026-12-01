@@ -48,7 +48,8 @@ Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda mer
 Projektets dokumentation byggs med [MkDocs](https://www.mkdocs.org/), installerat från Ubuntus arkiv.
 
 ```sh
-sudo apt-get install mkdocs
+# Ubuntu 26.04; andra utgåvor har en annan MkDocs-version
+sudo apt-get install mkdocs=1.6.*
 mkdocs serve
 ```
 
