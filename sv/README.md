@@ -36,24 +36,23 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 
 | Arbetsflöde | Vad det gör |
 | --- | --- |
-| Rust CI (`ci.yml`) | `cargo fmt --check`, Clippy, tester och bygge, med Rust installerat från Ubuntus arkiv |
-| Documentation (`docs.yml`) | Bygger dokumentationssajten vid ändringar i den och publicerar den på GitHub Pages från `main` |
+| Rust CI (`ci.yml`) | Kör formatering, Clippy och tester för pull requests mot `dev` som markerats redo för granskning; enbart dokumentationsändringar hoppas över |
+| Documentation (`docs.yml`) | Bygger dokumentationen för dokumentations-PR:ar mot `dev` eller `main` och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
-| Security alert issues (`security-alert-issues.yml`) | Gör säkerhetslarm till issues |
+| Stale cleanup (`stale.yml`) | Markerar inaktiva issues och pull requests som inaktuella, stänger dem efter 30 dagar och tar bort grenar för inaktuella pull requests |
 
-Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda merge queue. Se `docs/agents/ubuntu-baseline.md` för Ubuntu-basen.
+Actions är låsta till commit-SHA:er i `actions.lock`. Det finns ingen merge queue: utvecklingen integreras genom pull requests mot `dev`, och releaser görs från `main`.
 
 ## Dokumentation
 
 Projektets dokumentation byggs med [MkDocs](https://www.mkdocs.org/), installerat från Ubuntus arkiv.
 
 ```sh
-# Ubuntu 26.04; andra utgåvor har en annan MkDocs-version
-sudo apt-get install mkdocs=1.6.*
+sudo apt-get install mkdocs
 mkdocs serve
 ```
 
-Sajten kan byggas lokalt med `mkdocs build --strict --clean`. Ändringar i dokumentationen byggs i CI och publiceras på GitHub Pages från `main`.
+Dokumentationen kan byggas lokalt med `mkdocs build --strict --clean`. Ändringar byggs i pull requests och publiceras på GitHub Pages från `main`.
 
 ## Utvecklingsprinciper
 

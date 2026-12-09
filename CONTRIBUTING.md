@@ -12,14 +12,12 @@ Before opening a pull request, run:
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-targets --all-features
-cargo build --all-targets --all-features
 ```
 
 Documentation can be previewed locally with:
 
 ```sh
-# Ubuntu 26.04; other releases ship another MkDocs version
-sudo apt-get install mkdocs=1.6.*
+sudo apt-get install mkdocs
 mkdocs serve
 ```
 
@@ -31,7 +29,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` for new functionality (SemVer minor).
 - `fix:` for bug fixes (SemVer patch).
-- `feat!:` or another type with `!` for breaking changes (SemVer major).
+- `feat!` or another type with `!` for breaking changes (SemVer major).
 - `docs:`, `test:`, `refactor:`, `ci:`, and `chore:` for other changes.
 
 A `BREAKING CHANGE:` footer can also declare a breaking change.

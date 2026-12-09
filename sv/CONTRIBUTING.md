@@ -12,14 +12,12 @@ Kör följande innan du öppnar en pull request:
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-targets --all-features
-cargo build --all-targets --all-features
 ```
 
 Dokumentationen kan förhandsgranskas lokalt med:
 
 ```sh
-# Ubuntu 26.04; andra utgåvor har en annan MkDocs-version
-sudo apt-get install mkdocs=1.6.*
+sudo apt-get install mkdocs
 mkdocs serve
 ```
 
@@ -31,7 +29,7 @@ Använd [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` för ny funktionalitet (SemVer minor).
 - `fix:` för buggrättningar (SemVer patch).
-- `feat!:` eller en annan typ med `!` för brytande ändringar (SemVer major).
+- `feat!` eller en annan typ med `!` för brytande ändringar (SemVer major).
 - `docs:`, `test:`, `refactor:`, `ci:` och `chore:` för övriga ändringar.
 
 En `BREAKING CHANGE:`-fotnot kan också deklarera en brytande ändring.
