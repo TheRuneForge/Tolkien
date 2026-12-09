@@ -34,24 +34,23 @@ The initial executable prints the application name and version. This is a starti
 
 | Workflow | What it does |
 | --- | --- |
-| Rust CI (`ci.yml`) | `cargo fmt --check`, Clippy, tests and build, with Rust installed from the Ubuntu archive |
-| Documentation (`docs.yml`) | Builds the documentation site on changes to it and deploys it to GitHub Pages from `main` |
+| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for ready-for-review pull requests targeting `dev`; documentation-only changes are skipped |
+| Documentation (`docs.yml`) | Builds documentation for documentation pull requests targeting `dev` or `main`, and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
-| Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
+| Stale cleanup (`stale.yml`) | Marks inactive issues and pull requests stale, closes them after 30 days, and deletes branches for stale pull requests |
 
-Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
+Actions are locked to commit SHAs in `actions.lock`. There is no merge queue: development is integrated through pull requests to `dev`, and releases are made from `main`.
 
 ## Documentation
 
 The project documentation is built with [MkDocs](https://www.mkdocs.org/), installed from the Ubuntu archive.
 
 ```sh
-# Ubuntu 26.04; other releases ship another MkDocs version
-sudo apt-get install mkdocs=1.6.*
+sudo apt-get install mkdocs
 mkdocs serve
 ```
 
-The documentation site can be built locally with `mkdocs build --strict --clean`. Changes to documentation are built in CI and deployed to GitHub Pages from `main`.
+The documentation site can be built locally with `mkdocs build --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
 
 ## Development principles
 

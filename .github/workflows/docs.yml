@@ -5,12 +5,15 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "sv/docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs.yml"
   pull_request:
-    branches: [main]
+    branches: [dev, main]
+    types: [opened, ready_for_review, synchronize]
     paths:
       - "docs/**"
+      - "sv/docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
@@ -18,9 +21,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build documentation
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -29,14 +37,14 @@ jobs:
       - name: Install MkDocs from Ubuntu APT
         run: |
           sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends --allow-downgrades \
-            mkdocs=1.6.*
+          sudo apt-get -o Acquire::Retries=3 install --yes --no-install-recommends mkdocs
           echo /usr/bin >> "$GITHUB_PATH"
 
       - name: Build site
         run: mkdocs build --strict --clean
 
       - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: site

@@ -1,42 +1,41 @@
 # Repository automation
 
-What the repository does by itself, and what it needs from the owner. Read this before changing a label, an assignee rule, the alert issues, the merge process or a dependency tool.
+This page describes the automation that is currently enabled in this repository.
 
-## Merging
+## Branch model
 
-- When a pull request is ready, enable auto-merge on it (`gh pr merge --auto --squash`). The queue updates the branch against `main`, builds the merge group, runs the workflows that trigger on `merge_group` and merges it. If `ci.yml` is not green on the merge group, the pull request is not merged, so it gates every merge even though the ruleset lists no required check (see below).
-- A pull request that changes `.github/workflows/`, the scripts they run in `.github/scripts/` or `.github/CODEOWNERS` itself needs a review by the owner named in `.github/CODEOWNERS`. Nothing else is covered, so other changes need no code-owner review.
-- The ruleset has a required-status-checks rule with no check listed. `ci.yml` runs on `merge_group` only, and a required check that runs only there kept a pull request `blocked` before it could enter the queue. If a required check is wanted, the workflow must also run on `pull_request`.
-- The ruleset lives in the repository settings, not in a file. A workflow that is to gate a merge must also trigger on `merge_group`, or the queue never sees its result.
+- `dev` is the default integration branch. Development pull requests target `dev`.
+- `main` is the release branch. Release changes are brought from `dev` to `main`.
+- Version tags matching `v*` are protected.
+- There is no merge queue. Pull requests are merged with squash merging.
+- Changes to workflows, their scripts, or `.github/CODEOWNERS` require review by the owner named in `.github/CODEOWNERS`.
 
-## Labels
+## Workflows
 
-`.github/workflows/labeler.yml` runs on every pull request from the same repository.
+### Rust CI
 
-- Path labels come from `.github/labeler.yml` (`actions/labeler` with `sync-labels`), so a label disappears when its files leave the pull request.
-- Title labels come from the Conventional Commit prefix: `feat` gives `enhancement`, `fix` gives `bug`, `docs` gives `documentation`, `security` gives `security`, `deps` gives `dependencies`, and a `!` gives `breaking`. They are reconciled on every run, and labels that are not managed by the title are never removed.
-- Pull requests from forks and from Dependabot are skipped: they get a read-only token, and `pull_request_target` is switched off on purpose. A maintainer labels those by hand.
+`.github/workflows/ci.yml` runs for pull requests targeting `dev` after they are marked ready for review, and when commits are pushed to a ready pull request. Draft pull requests do not consume a runner. Documentation-only changes are skipped. The workflow runs:
 
-## Assignees
+- `cargo fmt --all -- --check`
+- `cargo clippy --all-targets --all-features -- -D warnings`
+- `cargo test --all-targets --all-features`
 
-`.github/workflows/assign.yml` assigns new pull requests and issues. It reads `.github/CODEOWNERS` from the target branch, assigns the owners of the changed files (last matching rule wins), falls back to every listed owner, and adds the author when the author is a person. An item that already has an assignee is left alone. The same skip rules as for labels apply.
+Rust is installed from Ubuntu APT without package-version pins. There is no separate build step: Clippy and the test command compile the targets.
 
-## Security alert issues
+### Documentation
 
-`.github/workflows/security-alert-issues.yml` runs every six hours and on demand. It turns Dependabot, code scanning and secret scanning alerts into issues labelled `security-alert`, the alert kind and `severity:<level>`, reopens an issue whose alert comes back, and closes the issue (as completed) when its alert is fixed or dismissed. Every alert issue is assigned to the code owners from `.github/CODEOWNERS` and to the accounts that open the fixing pull requests: the logins in the repository variable `ALERT_WORKERS`. When the variable is not set, only the code owners are assigned. An open issue that lacks one of them gets it on the next run, and nobody is removed.
+`.github/workflows/docs.yml` builds the site for documentation pull requests targeting `dev` or `main`. A push to `main` builds the site and deploys it to GitHub Pages. MkDocs is installed from Ubuntu APT without a package-version pin. The Pages artifact is uploaded only for the deployment run.
 
-The default `GITHUB_TOKEN` cannot read alerts, so the workflow uses a GitHub App:
+### Release Please
 
-- Repository variable `ALERTS_APP_CLIENT_ID` and secret `ALERTS_APP_PRIVATE_KEY`.
-- App permissions, read only: Dependabot alerts, code scanning alerts and secret scanning alerts.
+`.github/workflows/release-please.yml` runs on pushes to `main`. It maintains the release pull request using Conventional Commits. Merging that release pull request creates the version tag and GitHub release. The project is not published to crates.io.
 
-Public repositories keep details out of the issue: a Dependabot issue carries only the alert number and severity, and secret scanning alerts are not turned into issues at all. Read those in the Security tab.
+### Stale cleanup
 
-## Dependencies
+`.github/workflows/stale.yml` runs daily and can also be started manually. It marks issues and pull requests stale after 14 days and closes them after 30 days. When it closes a stale pull request, it deletes that pull request's branch.
 
-Dependabot (`.github/dependabot.yml`) updates the Cargo dependencies and the workflow actions. It runs weekly, waits 7 days after a release (cooldown), groups minor and patch updates, labels the pull requests `dependencies`, assigns the owner and writes `chore(deps)` commits, which Release Please reads as conventional commits. Dependabot has no APT ecosystem: the toolchain and the documentation tool come from the Ubuntu archive, pinned to a major.minor version (see `docs/agents/ubuntu-baseline.md`). Dependabot cannot enable auto-merge here (that needs `pull_request_target`, which is switched off), so the owner merges its pull requests through the queue.
-Release Please (`release-please.yml`) maintains the release pull request; its commits follow Conventional Commits (see `CONTRIBUTING.md`).
+## Dependencies and action locking
 
-## Workflow pins
+Dependabot updates Cargo dependencies and GitHub Actions weekly, with a seven-day cooldown. Minor and patch updates are grouped.
 
-Every action is pinned by commit SHA with the version in a comment.
+Workflow action references are recorded in `.github/workflows/actions.lock`, which resolves each action to a commit SHA. The lock file is generated by `gh actions-lock`; do not edit it by hand.

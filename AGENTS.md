@@ -83,9 +83,6 @@ yourself while the pull request is a draft.
 
 ## Where to read more
 
-- `docs/agents/ubuntu-baseline.md` before changing a
-  runner label, a toolchain install or the Dependabot
-  configuration.
-- `docs/agents/repository-automation.md` for labels,
-  assignees, security alert issues and the merge
-  queue.
+- `docs/agents/repository-automation.md` before
+  changing branch rules, workflow behavior, Pages,
+  release automation or Dependabot.
