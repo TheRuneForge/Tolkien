@@ -8,7 +8,7 @@ This page describes the automation that is currently enabled in this repository.
 - `main` is the release branch. Release changes are brought from `dev` to `main`.
 - Version tags matching `v*` are protected.
 - There is no merge queue. Pull requests are merged with squash merging.
-- Changes to workflows, their scripts, or `.github/CODEOWNERS` require review by the owner named in `.github/CODEOWNERS`.
+- Changes to workflows, their scripts, or `CODEOWNERS` require review by the owner named in `CODEOWNERS`.
 
 ## Workflows
 
