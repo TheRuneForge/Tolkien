@@ -30,7 +30,7 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 - `tests/application.rs` testar programmet.
 - `docs/` är dokumentationssajten. `docs/agents/` innehåller anteckningar för kodagenter och publiceras inte.
 - `sv/` innehåller de svenska kopiorna av dokumentationen.
-- `.github/` innehåller arbetsflödena nedan och `CODEOWNERS`.
+- `.github/` innehåller arbetsflödena nedan; `CODEOWNERS` ligger i repots rot.
 
 ## Kontinuerlig integration
 
