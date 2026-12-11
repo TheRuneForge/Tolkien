@@ -1,6 +1,6 @@
 # Automatisering i repot
 
-Vad repot gör automatiskt och vad det behöver från ägaren. Läs detta innan du ändrar etiketter, regler för ansvariga, säkerhetsärenden, mergeprocessen eller ett beroendeverktyg.
+Vad repot gör automatiskt och vad det behöver från ägaren. Läs detta innan du ändrar mergeprocessen eller ett beroendeverktyg.
 
 ## Pull request-livscykel och mergepolicy
 
@@ -33,7 +33,8 @@ Hämta commit-SHA från CodeRabbits senaste inskickade granskning och jämför d
 PR=123
 REVIEWED_HEAD_SHA="$(gh pr view "$PR" --json reviews --jq '[.reviews[] | select(.author.login == "coderabbitai")][-1].commit.oid')"
 CURRENT_HEAD_SHA="$(gh pr view "$PR" --json headRefOid --jq '.headRefOid')"
-test -n "$REVIEWED_HEAD_SHA" && test "$REVIEWED_HEAD_SHA" = "$CURRENT_HEAD_SHA"
+test -n "$REVIEWED_HEAD_SHA"
+test "$REVIEWED_HEAD_SHA" = "$CURRENT_HEAD_SHA"
 gh pr merge "$PR" --auto --squash --match-head-commit "$REVIEWED_HEAD_SHA"
 ~~~
 
@@ -106,10 +107,6 @@ Rust installeras från Ubuntu APT utan versionslåsning av paket. Något separat
 ### Release Please
 
 .github/workflows/release-please.yml körs vid pushar till main. Det underhåller release-PR:en med Conventional Commits. När release-PR:en mergas skapas versionstaggen och GitHub-releasen. Projektet publiceras inte till crates.io.
-
-### Rensning av inaktuella ärenden
-
-.github/workflows/stale.yml körs dagligen och kan även startas manuellt. Det markerar ärenden och pull requests som inaktuella efter 14 dagar och stänger dem efter 30 dagar. När en inaktuell pull request stängs tas dess gren bort.
 
 ## Beroenden och låsning av actions
 
