@@ -102,7 +102,7 @@ Rust installeras från Ubuntu APT utan versionslåsning av paket. Något separat
 
 ### Dokumentation
 
-.github/workflows/docs.yml bygger webbplatsen för dokumentations-PR:er mot dev eller main. En push till main bygger webbplatsen och publicerar den på GitHub Pages. MkDocs installeras från Ubuntu APT utan versionslåsning av paket. Pages-artefakten laddas endast upp för publiceringskörningen.
+.github/workflows/docs.yml bygger webbplatsen för dokumentations-PR:er mot dev eller main. En push till main bygger webbplatsen och publicerar den på GitHub Pages. Python och venv installeras från Ubuntu APT med major.minor-pinnar; Zensical 0.1.6 och dess pinnade beroenden installeras från PyPI i den isolerade `.venv-docs`. Pages-artefakten laddas endast upp för publiceringskörningen.
 
 ### Release Please
 
@@ -110,6 +110,6 @@ Rust installeras från Ubuntu APT utan versionslåsning av paket. Något separat
 
 ## Beroenden och låsning av actions
 
-Dependabot uppdaterar Cargo-beroenden och GitHub Actions varje vecka, med sju dagars cooldown. Minor- och patchuppdateringar grupperas.
+Dependabot uppdaterar Cargo-beroenden, de pinnade Python-kraven för Zensical och GitHub Actions varje vecka, med sju dagars cooldown. Minor- och patchuppdateringar grupperas.
 
 Referenser till workflow-actions registreras i .github/workflows/actions.lock, som låser varje action till en commit-SHA. Låsfilen genereras med gh actions-lock; redigera den inte för hand.

@@ -1,4 +1,4 @@
-# Dependabot updates the Cargo dependencies and the workflow actions. Everything a workflow
+# Dependabot updates Cargo dependencies, the pinned Python documentation requirements and workflow actions. Everything a workflow
 # installs comes from the Ubuntu archive (docs/agents/ubuntu-baseline.md); Dependabot has no
 # APT ecosystem, so those packages are not listed here.
 # Actions are pinned by commit SHA; Dependabot keeps the SHA and its version comment
@@ -29,6 +29,28 @@ updates:
           - patch
 
   - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Stockholm
+    cooldown:
+      default-days: 7
+    labels:
+      - dependencies
+    assignees:
+      - DataRunesmith
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: weekly

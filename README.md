@@ -42,14 +42,16 @@ Actions are locked to commit SHAs in `actions.lock`. There is no merge queue: de
 
 ## Documentation
 
-The project documentation is built with [MkDocs](https://www.mkdocs.org/), installed from the Ubuntu archive.
+The project documentation is built with [Zensical](https://zensical.org/), installed from PyPI into the repository-local .venv-docs/. This is the one documented exception to the APT-only toolchain rule; Python and venv still come from Ubuntu APT.
 
 ```sh
-sudo apt-get install mkdocs
-mkdocs serve
+sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
+python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
-The documentation site can be built locally with `mkdocs build --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
+The documentation site can be built locally with `.venv-docs/bin/zensical build --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
 
 ## Development principles
 

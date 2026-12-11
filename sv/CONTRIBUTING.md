@@ -17,11 +17,13 @@ cargo test --all-targets --all-features
 Dokumentationen kan förhandsgranskas lokalt med:
 
 ```sh
-sudo apt-get install mkdocs
-mkdocs serve
+sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
+python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
-Bygg dokumentationen med `mkdocs build --strict --clean`.
+Bygg dokumentationen med `.venv-docs/bin/zensical build --strict --clean`.
 
 ## Commit-meddelanden och semantisk versionering
 

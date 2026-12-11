@@ -17,11 +17,13 @@ cargo test --all-targets --all-features
 Documentation can be previewed locally with:
 
 ```sh
-sudo apt-get install mkdocs
-mkdocs serve
+sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
+python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
-Build the documentation with `mkdocs build --strict --clean`.
+Build the documentation with `.venv-docs/bin/zensical build --strict --clean`.
 
 ## Commit messages and semantic versioning
 

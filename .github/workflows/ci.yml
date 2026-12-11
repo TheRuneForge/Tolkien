@@ -9,6 +9,7 @@ on:
       - "docs/**"
       - "sv/docs/**"
       - "mkdocs.yml"
+      - "requirements-docs.txt"
   workflow_dispatch:
 
 permissions:
