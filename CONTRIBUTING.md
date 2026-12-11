@@ -16,6 +16,8 @@ cargo test --all-targets --all-features
 
 Documentation can be previewed locally with:
 
+These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through APT. Ubuntu 24.04 does not provide these Python 3.14 packages.
+
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
 python3 -m venv .venv-docs

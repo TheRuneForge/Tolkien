@@ -38,11 +38,13 @@ The initial executable prints the application name and version. This is a starti
 | Documentation (`docs.yml`) | Builds documentation pull requests and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 
-Actions are locked to commit SHAs in `actions.lock`. There is no merge queue: development is integrated through pull requests to `dev`, and releases are made from `main`.
+Workflow action references use release tags; resolved commit SHAs are recorded in `actions.lock`. There is no merge queue: development is integrated through pull requests to `dev`, and releases are made from `main`.
 
 ## Documentation
 
 The project documentation is built with [Zensical](https://zensical.org/), installed from PyPI into the repository-local .venv-docs/. This is the one documented exception to the APT-only toolchain rule; Python and venv still come from Ubuntu APT.
+
+These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through APT. Ubuntu 24.04 does not provide these Python 3.14 packages.
 
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'

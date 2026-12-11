@@ -16,6 +16,8 @@ cargo test --all-targets --all-features
 
 Dokumentationen kan förhandsgranskas lokalt med:
 
+Instruktionerna förutsätter Ubuntu 26.04 LTS, som tillhandahåller Python 3.14 via APT. Ubuntu 24.04 innehåller inte dessa Python 3.14-paket.
+
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
 python3 -m venv .venv-docs

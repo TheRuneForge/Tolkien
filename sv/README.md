@@ -40,11 +40,13 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 | Documentation (`docs.yml`) | Bygger dokumentations-PR:ar och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 
-Actions är låsta till commit-SHA:er i `actions.lock`. Det finns ingen merge queue: utvecklingen integreras genom pull requests mot `dev`, och releaser görs från `main`.
+Workflow-actions använder valda release-taggar; upplösta commit-SHA:er registreras i `actions.lock`. Det finns ingen merge queue: utvecklingen integreras genom pull requests mot `dev`, och releaser görs från `main`.
 
 ## Dokumentation
 
 Projektets dokumentation byggs med [Zensical](https://zensical.org/), installerat från PyPI i repots separata .venv-docs/. Detta är det enda dokumenterade undantaget från regeln om APT-only; Python och venv kommer fortfarande från Ubuntus APT-arkiv.
+
+Instruktionerna förutsätter Ubuntu 26.04 LTS, som tillhandahåller Python 3.14 via APT. Ubuntu 24.04 innehåller inte dessa Python 3.14-paket.
 
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'

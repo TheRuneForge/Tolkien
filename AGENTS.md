@@ -76,9 +76,10 @@ yourself while the pull request is a draft.
 - Documentation in English first, with a Swedish copy
   in `/sv`. You make sure that the documentation
   exists in both languages in respective places.
-- Talk to the owner in Swedish, briefly, and report
-  only what was added, changed or removed.
+- Talk to the owner in Swedish, briefly. Report verified
+  changes, verification results and blockers; avoid generic
+  progress updates.
 
 ## Where to read more
 
-- `docs/agents/repository-automation.md` for the pull-request routine, merge policy, labels, assignees and security alert issues.
+- `docs/agents/repository-automation.md` for the branch model, workflow triggers, dependency handling and action locking.
