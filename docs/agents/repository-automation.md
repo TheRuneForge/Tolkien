@@ -33,7 +33,8 @@ Before enabling auto-merge, take the commit SHA from CodeRabbit's latest submitt
 PR=123
 REVIEWED_HEAD_SHA="$(gh pr view "$PR" --json reviews --jq '[.reviews[] | select(.author.login == "coderabbitai")][-1].commit.oid')"
 CURRENT_HEAD_SHA="$(gh pr view "$PR" --json headRefOid --jq '.headRefOid')"
-test -n "$REVIEWED_HEAD_SHA" && test "$REVIEWED_HEAD_SHA" = "$CURRENT_HEAD_SHA"
+test -n "$REVIEWED_HEAD_SHA"
+test "$REVIEWED_HEAD_SHA" = "$CURRENT_HEAD_SHA"
 gh pr merge "$PR" --auto --squash --match-head-commit "$REVIEWED_HEAD_SHA"
 ~~~
 
@@ -106,10 +107,6 @@ Rust is installed from Ubuntu APT without package-version pins. There is no sepa
 ### Release Please
 
 `.github/workflows/release-please.yml` runs on pushes to `main`. It maintains the release pull request using Conventional Commits. Merging that release pull request creates the version tag and GitHub release. The project is not published to crates.io.
-
-### Stale cleanup
-
-`.github/workflows/stale.yml` runs daily and can also be started manually. It marks issues and pull requests stale after 14 days and closes them after 30 days. When it closes a stale pull request, it deletes that pull request's branch.
 
 ## Dependencies and action locking
 

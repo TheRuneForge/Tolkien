@@ -34,10 +34,9 @@ The initial executable prints the application name and version. This is a starti
 
 | Workflow | What it does |
 | --- | --- |
-| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for ready-for-review pull requests targeting `dev`; documentation-only changes are skipped |
-| Documentation (`docs.yml`) | Builds documentation for documentation pull requests targeting `dev` or `main`, and deploys GitHub Pages from `main` |
+| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for pull requests targeting `dev` |
+| Documentation (`docs.yml`) | Builds documentation pull requests and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
-| Stale cleanup (`stale.yml`) | Marks inactive issues and pull requests stale, closes them after 30 days, and deletes branches for stale pull requests |
 
 Actions are locked to commit SHAs in `actions.lock`. There is no merge queue: development is integrated through pull requests to `dev`, and releases are made from `main`.
 

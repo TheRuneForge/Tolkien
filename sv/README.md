@@ -36,10 +36,9 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 
 | Arbetsflöde | Vad det gör |
 | --- | --- |
-| Rust CI (`ci.yml`) | Kör formatering, Clippy och tester för pull requests mot `dev` som markerats redo för granskning; enbart dokumentationsändringar hoppas över |
-| Documentation (`docs.yml`) | Bygger dokumentationen för dokumentations-PR:ar mot `dev` eller `main` och publicerar GitHub Pages från `main` |
+| Rust CI (`ci.yml`) | Kör formatering, Clippy och tester för pull requests mot `dev` |
+| Documentation (`docs.yml`) | Bygger dokumentations-PR:ar och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
-| Stale cleanup (`stale.yml`) | Markerar inaktiva issues och pull requests som inaktuella, stänger dem efter 30 dagar och tar bort grenar för inaktuella pull requests |
 
 Actions är låsta till commit-SHA:er i `actions.lock`. Det finns ingen merge queue: utvecklingen integreras genom pull requests mot `dev`, och releaser görs från `main`.
 
