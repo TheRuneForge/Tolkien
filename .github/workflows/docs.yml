@@ -6,7 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'sv/docs/**'
-      - 'mkdocs.yml'
+      - 'zensical.toml'
       - 'requirements-docs.txt'
       - '.github/workflows/docs.yml'
   push:
@@ -14,7 +14,7 @@ on:
     paths:
       - 'docs/**'
       - 'sv/docs/**'
-      - 'mkdocs.yml'
+      - 'zensical.toml'
       - 'requirements-docs.txt'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
@@ -29,6 +29,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -41,7 +42,7 @@ jobs:
           .venv-docs/bin/python -m pip install --disable-pip-version-check -r requirements-docs.txt
           echo /usr/bin >> "$GITHUB_PATH"
       - name: Build documentation
-        run: .venv-docs/bin/zensical build --clean --strict
+        run: .venv-docs/bin/zensical build --config-file zensical.toml --clean --strict
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

@@ -50,10 +50,10 @@ These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through A
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
 python3 -m venv .venv-docs
 .venv-docs/bin/python -m pip install -r requirements-docs.txt
-.venv-docs/bin/zensical serve
+.venv-docs/bin/zensical serve --config-file zensical.toml
 ```
 
-The documentation site can be built locally with `.venv-docs/bin/zensical build --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
+The documentation site can be built locally with `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
 
 ## Development principles
 
