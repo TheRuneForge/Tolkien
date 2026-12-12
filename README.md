@@ -65,3 +65,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and commit conventions.
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
+
+## Sponsors & free services
+
+This project benefits from free open-source infrastructure, security tooling and review services, including [GitHub](https://github.com/), [CodeRabbit](https://www.coderabbit.ai/) and [Socket Security](https://socket.dev/). [Semgrep](https://semgrep.dev/) previously provided free static-analysis access and is acknowledged for that support; it is no longer part of the current CI setup. [ChatGPT and Codex](https://openai.com/) are used for AI-assisted development and review, without claiming sponsorship or free credits.
+
+See [SPONSORS.md](SPONSORS.md) for details and free-tier limits.
