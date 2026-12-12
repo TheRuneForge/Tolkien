@@ -20,8 +20,8 @@ Vad repot gör automatiskt och vad det behöver från ägaren. Läs detta innan 
 2. Slutför lokala tester, lintning, kodgranskning och säkerhetsgranskning. Samla fixar och pushar; använd inte CI för iterativ felsökning.
 3. När ändringen är färdig, markera PR:en Ready for review. Det kan starta automatisk CodeRabbit-granskning endast där repot är berättigat; publika repos med färre än 10 stjärnor får ingen automatisk granskning. Aktivera inte auto-merge ännu.
 4. Verifiera att CodeRabbit har granskat aktuell PR-commit. SKIPPED, Review rate limited eller en grön status utan en faktisk granskning räcker inte. I dessa publika repos med färre än 10 stjärnor startas granskningen manuellt, antingen genom kryssrutan Trigger review i CodeRabbits statuskommentar eller genom kommentaren @coderabbitai review. Kommentaren granskar commits som pushats sedan föregående granskning. Om CodeRabbit säger att senaste committen redan granskats och en fullständig ny granskning behövs, använd @coderabbitai full review. Kontrollera att granskningskvittots commit-SHA motsvarar aktuell PR-head. Vid kvotbegränsning: kontrollera med @coderabbitai rate limit, vänta tills kapacitet fyllts på och använd sedan en av metoderna en gång. Undvik upprepade begäranden och onödiga pushar. Varje ny commit efter granskning kräver en ny granskning före merge.
-5. Bedöm granskningsfynden och åtgärda dem som gäller. Hämta SHA-värdet från den senaste CodeRabbit-granskningen, kontrollera att det motsvarar aktuell PR-head och aktivera sedan auto-merge med squash och --match-head-commit "$REVIEWED_HEAD_SHA". Pusha inte efter att auto-merge aktiverats; om en ny commit tillkommer ska auto-merge stängas av och granskningsflödet göras om.
-6. GitHub väntar på återstående obligatoriska statuskontroller och mänskliga godkännanden. Låt auto-merge vara aktiverat medan dessa återstående krav inväntas. Kringgå, försvaga eller ta aldrig bort skydd i tysthet. Frys PR-head efter att auto-merge aktiverats: GitHub kan låta auto-merge vara aktivt även efter att en användare med skrivrättighet pushat en ny commit, och CodeRabbit är ingen obligatorisk GitHub-statuskontroll. Om en ny commit tillkommer, stäng av auto-merge omedelbart och gör om granskningsflödet.
+5. Bedöm granskningsfynden och åtgärda eller motivera dem. Hämta SHA-värdet från den senaste CodeRabbit-granskningen och kontrollera att det motsvarar aktuell PR-head. Kontrollera att ägaren uttryckligen har godkänt just denna PR, att alla obligatoriska mänskliga godkännanden finns och att samtliga obligatoriska statuskontroller är gröna. Aktivera först därefter auto-merge med squash och --match-head-commit "$REVIEWED_HEAD_SHA".
+6. När den granskade headen, ägarens godkännande, samtliga obligatoriska mänskliga godkännanden och statuskontroller är uppfyllda kan GitHub squash-merga PR:en omedelbart. Frys head fram till merge. Kringgå, försvaga eller ta aldrig bort skydd i tysthet. Om en ny commit tillkommer före merge ska auto-merge stängas av och granskningsflödet göras om.
 7. Om ett nytt fynd kommer eller någon pushar en ny commit före merge: stäng av auto-merge omedelbart, återför PR:en till Draft, åtgärda alla fynd i en sammanhängande ändring, validera lokalt, markera den Ready igen och invänta en ny CodeRabbit-granskning av den nya committen innan auto-merge aktiveras. Pusha inte nytt arbete till en Ready-PR utan att begära en ny granskning.
 8. Efter lyckad squash-merge tar GitHub automatiskt bort head-grenen. Om ett fel upptäcks senare, öppna en ny korrigerande PR; skriv inte om delad historik och behandla inte merge till `main` som oåterkallelig.
 
@@ -77,11 +77,11 @@ flowchart TD
     F -- Ja --> K[Kräver fynden en ny commit?]
     K -- Ja --> X[Återgå till Draft; åtgärda och validera lokalt]
     X --> D
-    K -- Nej --> L[Aktivera auto-merge med squash]
-    L --> M[Är återstående kontroller och godkännanden klara?]
-    M -- Nej --> N[Vänta; behåll skydden]
-    N --> M
-    M -- Ja --> O[GitHub squash-mergar PR:en]
+    K -- Nej --> L{Ägarens godkännande, obligatoriska kontroller och mänskliga godkännanden klara?}
+    L -- Nej --> N[Vänta; auto-merge är av]
+    N --> L
+    L -- Ja --> M[Aktivera auto-merge med granskad SHA]
+    M --> O[GitHub squash-mergar PR:en]
     O --> P[GitHub tar bort den mergade grenen]
     P --> Q[Upptäcks ett fel senare?]
     Q -- Ja --> R[Öppna en ny korrigerande PR]
@@ -92,7 +92,7 @@ flowchart TD
 
 ### Rust-CI
 
-.github/workflows/ci.yml körs för pull requests mot dev när de markeras Ready for review och när commits pushas till en Ready-PR. Draft-PR:er förbrukar ingen runner. Ändringar som endast berör dokumentation hoppas över. Arbetsflödet kör:
+.github/workflows/ci.yml körs för Ready-PR:er mot dev eller main och när commits pushas till en Ready-PR. Draft-PR:er förbrukar ingen runner. Markdown- och dokumentationssökvägar som anges i workflow-filen hoppas över. zensical.toml är inte undantagen, så en PR som bara ändrar den filen kör fortfarande Rust-CI. Arbetsflödet kör:
 
 - cargo fmt --all -- --check
 - cargo clippy --all-targets --all-features -- -D warnings

@@ -34,7 +34,7 @@ The initial executable prints the application name and version. This is a starti
 
 | Workflow | What it does |
 | --- | --- |
-| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for pull requests targeting `dev` |
+| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for pull requests targeting `dev` and `main` |
 | Documentation (`docs.yml`) | Builds documentation pull requests and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 

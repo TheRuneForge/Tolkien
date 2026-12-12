@@ -1,6 +1,6 @@
-# Dependabot updates Cargo dependencies, the pinned Python documentation requirements and workflow actions. Everything a workflow
-# installs comes from the Ubuntu archive (docs/agents/ubuntu-baseline.md); Dependabot has no
-# APT ecosystem, so those packages are not listed here.
+# Dependabot updates Cargo dependencies, the pinned Python documentation requirements and workflow actions.
+# Most workflow tools come from Ubuntu APT; Zensical and its pinned documentation dependencies are an isolated PyPI exception.
+# See docs/agents/ubuntu-baseline.md for the runner and package baseline. Dependabot has no APT ecosystem.
 # Actions are pinned by commit SHA; Dependabot keeps the SHA and its version comment
 # in step. A new release waits 7 days before it is proposed (cooldown).
 version: 2

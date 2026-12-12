@@ -30,13 +30,13 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 - `tests/application.rs` testar programmet.
 - `docs/` är dokumentationssajten. `docs/agents/` innehåller anteckningar för kodagenter och publiceras inte.
 - `sv/` innehåller de svenska kopiorna av dokumentationen.
-- `.github/` innehåller arbetsflödena nedan; `CODEOWNERS` ligger i repots rot.
+- `.github/` innehåller arbetsflödena nedan.
 
 ## Kontinuerlig integration
 
 | Arbetsflöde | Vad det gör |
 | --- | --- |
-| Rust CI (`ci.yml`) | Kör formatering, Clippy och tester för pull requests mot `dev` |
+| Rust CI (`ci.yml`) | Kör formatering, Clippy och tester för pull requests mot `dev` och `main` |
 | Documentation (`docs.yml`) | Bygger dokumentations-PR:ar och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 

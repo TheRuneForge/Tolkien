@@ -35,7 +35,7 @@ Använd [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` för ny funktionalitet (SemVer minor).
 - `fix:` för buggrättningar (SemVer patch).
-- `feat!` eller en annan typ med `!` för brytande ändringar (SemVer major).
+- `feat!:` eller en annan typ med `!` för brytande ändringar (SemVer major).
 - `docs:`, `test:`, `refactor:`, `ci:` och `chore:` för övriga ändringar.
 
 En `BREAKING CHANGE:`-fotnot kan också deklarera en brytande ändring.

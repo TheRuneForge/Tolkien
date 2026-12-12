@@ -35,7 +35,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 - `feat:` for new functionality (SemVer minor).
 - `fix:` for bug fixes (SemVer patch).
-- `feat!` or another type with `!` for breaking changes (SemVer major).
+- `feat!:` or another type with `!` for breaking changes (SemVer major).
 - `docs:`, `test:`, `refactor:`, `ci:`, and `chore:` for other changes.
 
 A `BREAKING CHANGE:` footer can also declare a breaking change.
