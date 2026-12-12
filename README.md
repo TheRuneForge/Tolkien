@@ -28,30 +28,32 @@ The initial executable prints the application name and version. This is a starti
 - `tests/application.rs` tests the executable.
 - `docs/` is the documentation site. `docs/agents/` holds notes for coding agents and is not published.
 - `sv/` holds the Swedish copies of the documentation.
-- `.github/` holds the workflows below, and `CODEOWNERS`.
+- `.github/` holds the workflows below.
 
 ## Continuous integration
 
 | Workflow | What it does |
 | --- | --- |
-| Rust CI (`ci.yml`) | `cargo fmt --check`, Clippy, tests and build, with Rust installed from the Ubuntu archive |
-| Documentation (`docs.yml`) | Builds the documentation site on changes to it and deploys it to GitHub Pages from `main` |
+| Rust CI (`ci.yml`) | Runs formatting, Clippy and tests for pull requests targeting `dev` and `main` |
+| Documentation (`docs.yml`) | Builds documentation pull requests and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
-| Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
 
-Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
+Workflow action references use release tags; resolved commit SHAs are recorded in `actions.lock`. There is no merge queue: after `dev` is retired, development and maintenance are integrated through pull requests to `main`.
 
 ## Documentation
 
-The project documentation is built with [MkDocs](https://www.mkdocs.org/), installed from the Ubuntu archive.
+The project documentation is built with [Zensical](https://zensical.org/), installed from PyPI into the repository-local .venv-docs/. This is the one documented exception to the APT-only toolchain rule; Python and venv still come from Ubuntu APT.
+
+These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through APT. Ubuntu 24.04 does not provide these Python 3.14 packages.
 
 ```sh
-# Ubuntu 26.04; other releases ship another MkDocs version
-sudo apt-get install mkdocs=1.6.*
-mkdocs serve
+sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
+python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/zensical serve --config-file zensical.toml
 ```
 
-The documentation site can be built locally with `mkdocs build --strict --clean`. Changes to documentation are built in CI and deployed to GitHub Pages from `main`.
+The documentation site can be built locally with `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`. Changes to the documentation are built in pull requests and deployed to GitHub Pages from `main`.
 
 ## Development principles
 
@@ -71,111 +73,33 @@ Licensed under the [Apache License, Version 2.0](LICENSE).
 ## Sponsors & open-source support
 
 <p align="center">
-  <a href="https://coderabbit.link/er-kam">
+  <a href="https://www.coderabbit.ai/oss">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/company-dark.svg">
-      <img src="docs/assets/sponsors/company-light.svg" width="800" alt="Company sponsor: CodeRabbit">
+      <source media="(prefers-color-scheme: dark)" srcset="https://www.coderabbit.ai/content/assets/white-typemark.svg">
+      <img src="https://www.coderabbit.ai/content/assets/orange-typemark.svg" width="280" alt="CodeRabbit">
     </picture>
   </a>
 </p>
 
-<p align="center">
-  <a href="https://deepsource.com/pricing/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/deepsource-dark.svg">
-      <img src="docs/assets/sponsors/deepsource-light.svg" width="800" alt="Open-source support: DeepSource">
-    </picture>
-  </a>
-</p>
+<p align="center"><strong>CodeRabbit · Open-source code review support</strong><br>
+AI-powered pull-request reviews through CodeRabbit's open-source program for eligible public repositories.</p>
 
-<p align="center">
-  <a href="https://developers.openai.com/community/codex-for-oss">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/openai-dark.svg">
-      <img src="docs/assets/sponsors/openai-light.svg" width="800" alt="Open-source support: OpenAI / Codex">
-    </picture>
-  </a>
-</p>
+> **Transparency:** Product access, free plans and eligibility for open-source programs are not the same as direct financial sponsorship. This section does not imply a cash contribution or endorsement unless explicitly stated.
 
-<p align="center">
-  <a href="https://claude.com/contact-sales/claude-for-oss">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/anthropic-dark.svg">
-      <img src="docs/assets/sponsors/anthropic-light.svg" width="800" alt="Open-source support: Anthropic / Claude">
-    </picture>
-  </a>
-</p>
+### Tools & services
 
-<p align="center">
-  <a href="https://semgrep.dev/pricing/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/semgrep-dark.svg">
-      <img src="docs/assets/sponsors/semgrep-light.svg" width="800" alt="Open-source support: Semgrep">
-    </picture>
-  </a>
-</p>
+| Area | Provider | Support or offering |
+| --- | --- | --- |
+| Code review & AI | [DeepSource](https://deepsource.com/pricing/) | Open-source plan for public repositories; AI Review and Autofix are usage-priced. |
+| Code review & AI | [OpenAI / Codex](https://developers.openai.com/community/codex-for-oss) | Codex for Open Source accepts maintainer applications; benefits depend on selection. |
+| Code review & AI | [Anthropic / Claude](https://claude.com/contact-sales/claude-for-oss) | Claude for Open Source offers benefits to selected eligible maintainers. |
+| Security & quality | [Semgrep](https://semgrep.dev/pricing/) | Free Edition for code and supply-chain scanning; plan limits apply. |
+| Security & quality | [Socket](https://socket.dev/use-case/open-source-security) | Open-source dependency risk analysis, with an optional local firewall product. |
+| Security & quality | [SonarSource](https://www.sonarsource.com/open-source/) | SonarQube Cloud open-source offering for eligible projects. |
+| Security & quality | [Mend / Renovate](https://github.com/apps/renovate) | Free Renovate GitHub app for public and private repositories; can also be self-hosted. |
+| Infrastructure | [Cloudflare](https://www.cloudflare.com/lp/project-alexandria/) | Project Alexandria credits for qualifying projects; Workers Builds also has a free-plan allowance. |
+| Infrastructure | [Docker](https://www.docker.com/community/open-source/-application/) | Sponsored Open Source program for eligible projects; approval is required. |
+| Infrastructure & collaboration | [GitHub](https://github.com/) | Hosts the repositories and collaboration tools. GitHub Sponsors is a funding platform, not a sponsorship from GitHub. |
+| Collaboration | [Slack](https://slack.com/pricing) | Free plan for team collaboration; a general free tier, not a dedicated open-source sponsorship. |
 
-<p align="center">
-  <a href="https://socket.dev/use-case/open-source-security">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/socket-dark.svg">
-      <img src="docs/assets/sponsors/socket-light.svg" width="800" alt="Open-source support: Socket">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.sonarsource.com/open-source/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/sonarsource-dark.svg">
-      <img src="docs/assets/sponsors/sonarsource-light.svg" width="800" alt="Open-source support: SonarSource">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/apps/renovate">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/renovate-dark.svg">
-      <img src="docs/assets/sponsors/renovate-light.svg" width="800" alt="Open-source support: Renovate">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.cloudflare.com/lp/project-alexandria/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/cloudflare-dark.svg">
-      <img src="docs/assets/sponsors/cloudflare-light.svg" width="800" alt="Open-source support: Cloudflare">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://www.docker.com/community/open-source/-application/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/docker-dark.svg">
-      <img src="docs/assets/sponsors/docker-light.svg" width="800" alt="Open-source support: Docker">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/github-dark.svg">
-      <img src="docs/assets/sponsors/github-light.svg" width="800" alt="Open-source support: GitHub">
-    </picture>
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://slack.com/pricing">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sponsors/slack-dark.svg">
-      <img src="docs/assets/sponsors/slack-light.svg" width="800" alt="Open-source support: Slack">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><sub>Free plans and open-source program access are not direct financial sponsorship or endorsement.</sub></p>
+The tools and offers above are organization-wide acknowledgements; availability, eligibility and limits vary by provider and may change. Not every product is necessarily enabled in every repository.
