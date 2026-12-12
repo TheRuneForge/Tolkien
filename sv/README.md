@@ -40,7 +40,7 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 | Documentation (`docs.yml`) | Bygger dokumentations-PR:ar och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 
-Workflow-actions använder valda release-taggar; upplösta commit-SHA:er registreras i `actions.lock`. Det finns ingen merge queue: utvecklingen integreras genom pull requests mot `dev`, och releaser görs från `main`.
+Workflow-actions använder valda release-taggar; upplösta commit-SHA:er registreras i `actions.lock`. Det finns ingen merge queue: när `dev` har tagits bort integreras utveckling och underhåll genom pull requests mot `main`.
 
 ## Dokumentation
 

@@ -4,11 +4,11 @@ This page describes the automation that is currently enabled in this repository.
 
 ## Branch model
 
-- `dev` is the default integration branch. Development pull requests target `dev`.
-- `main` is the release branch. Release changes are brought from `dev` to `main`.
+- dev is being retired after this synchronization. Once it is removed, development pull requests target main.
+- main is the protected integration and release branch after dev is retired; the current dev-to-main synchronization remains owner-controlled.
 - Version tags matching `v*` are protected.
 - There is no merge queue. Pull requests are merged with squash merging.
-- Changes to workflows, their scripts, or `CODEOWNERS` require review by the owner named in `CODEOWNERS`.
+- The main ruleset requires one designated team approval for files matching *.yml, *.yaml and *.md. There is no CODEOWNERS file, so it does not enforce additional path-based owner review for workflow or script files.
 
 ## Workflows
 

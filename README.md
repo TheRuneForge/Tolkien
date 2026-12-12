@@ -38,7 +38,7 @@ The initial executable prints the application name and version. This is a starti
 | Documentation (`docs.yml`) | Builds documentation pull requests and deploys GitHub Pages from `main` |
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 
-Workflow action references use release tags; resolved commit SHAs are recorded in `actions.lock`. There is no merge queue: development is integrated through pull requests to `dev`, and releases are made from `main`.
+Workflow action references use release tags; resolved commit SHAs are recorded in `actions.lock`. There is no merge queue: after `dev` is retired, development and maintenance are integrated through pull requests to `main`.
 
 ## Documentation
 
