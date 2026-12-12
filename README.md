@@ -28,7 +28,7 @@ The initial executable prints the application name and version. This is a starti
 - `tests/application.rs` tests the executable.
 - `docs/` is the documentation site. `docs/agents/` holds notes for coding agents and is not published.
 - `sv/` holds the Swedish copies of the documentation.
-- `.github/` holds the workflows below; `CODEOWNERS` is at the repository root.
+- `.github/` holds the workflows below.
 
 ## Continuous integration
 
