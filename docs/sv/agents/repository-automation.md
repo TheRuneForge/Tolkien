@@ -92,7 +92,7 @@ flowchart TD
 
 ### Rust-CI
 
-.github/workflows/ci.yml körs för Ready-PR:er mot dev eller main och när commits pushas till en Ready-PR. Draft-PR:er förbrukar ingen runner. Markdown- och dokumentationssökvägar som anges i workflow-filen hoppas över. zensical.toml är inte undantagen, så en PR som bara ändrar den filen kör fortfarande Rust-CI. Arbetsflödet kör:
+.github/workflows/ci.yml körs för alla pull requests mot dev eller main, även för ändringar som bara berör Markdown eller dokumentation, så den obligatoriska build-kontrollen alltid rapporteras. Draft-PR:er förbrukar ingen runner eftersom build-jobbet hoppas över tills PR:en är Ready for review. Dokumentationsändringar som matchar .github/workflows/docs.yml kör dessutom det separata docs-build-jobbet; zensical.toml utlöser båda arbetsflödena. Rust-CI kör:
 
 - cargo fmt --all -- --check
 - cargo clippy --all-targets --all-features -- -D warnings

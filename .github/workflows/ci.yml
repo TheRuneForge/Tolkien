@@ -4,12 +4,6 @@ on:
   pull_request:
     branches: [dev, main]
     types: [opened, ready_for_review, synchronize]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "sv/docs/**"
-      - "mkdocs.yml"
-      - "requirements-docs.txt"
   workflow_dispatch:
 
 permissions:

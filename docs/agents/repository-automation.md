@@ -14,7 +14,7 @@ This page describes the automation that is currently enabled in this repository.
 
 ### Rust CI
 
-`.github/workflows/ci.yml` runs for ready pull requests targeting `dev` or `main`, and when commits are pushed to a ready pull request. Draft pull requests do not consume a runner. Markdown and documentation-only paths listed in the workflow are skipped. `zensical.toml` is not ignored, so a pull request that changes only that file still runs Rust CI. The workflow runs:
+`.github/workflows/ci.yml` runs for every pull request targeting `dev` or `main`, including Markdown- and documentation-only changes, so the required build check is always reported. Draft pull requests do not consume a runner because the build job is skipped until the PR is ready. Documentation changes that match `.github/workflows/docs.yml` also run its separate `docs-build` job; `zensical.toml` triggers both workflows. The Rust CI workflow runs:
 
 - `cargo fmt --all -- --check`
 - `cargo clippy --all-targets --all-features -- -D warnings`
