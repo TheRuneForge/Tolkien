@@ -1,0 +1,47 @@
+[project]
+site_name = "Tolkien"
+site_description = "Adaptive, modular document interpretation and rendering engine"
+repo_url = "https://github.com/TheRuneForge/Tolkien"
+exclude_docs = """
+agents/
+"""
+nav = [
+  { "Home" = "index.md" },
+  { "Current status" = "current-status.md" },
+  { "Build and run" = "build-and-run.md" },
+  { "Repository layout" = "repository-layout.md" },
+  { "Continuous integration" = "continuous-integration.md" },
+  { "Documentation" = "documentation.md" },
+  { "Development principles" = "development-principles.md" },
+  { "License" = "license.md" },
+  { "Svenska: Start" = "svenska/index.md" },
+  { "Svenska: Nuvarande status" = "svenska/nuvarande-status.md" },
+  { "Svenska: Bygga och köra" = "svenska/bygga-och-kora.md" },
+  { "Svenska: Repots uppbyggnad" = "svenska/repots-uppbyggnad.md" },
+  { "Svenska: Kontinuerlig integration" = "svenska/kontinuerlig-integration.md" },
+  { "Svenska: Dokumentation" = "svenska/dokumentation.md" },
+  { "Svenska: Utvecklingsprinciper" = "svenska/utvecklingsprinciper.md" },
+  { "Svenska: Licens" = "svenska/licens.md" },
+]
+
+[project.theme]
+language = "en"
+font = false
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"

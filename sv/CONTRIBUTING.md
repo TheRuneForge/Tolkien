@@ -18,12 +18,12 @@ cargo build --all-targets --all-features
 Dokumentationen kan förhandsgranskas lokalt med:
 
 ```sh
-# Ubuntu 26.04; andra utgåvor har en annan MkDocs-version
-sudo apt-get install mkdocs=1.6.*
-mkdocs serve
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install --no-deps -r requirements-docs.txt
+.venv-docs/bin/zensical serve
 ```
 
-Bygg dokumentationen med `mkdocs build --strict --clean`.
+Bygg dokumentationen med `.venv-docs/bin/zensical build --strict --clean`.
 
 ## Commit-meddelanden och semantisk versionering
 
