@@ -63,7 +63,7 @@ Status- och förloppsmeddelanden är endast information. De gör inte en överho
 
 ~~~mermaid
 flowchart TD
-    A[Featuregren] --> B[Draft-PR mot dev]
+    A[Featuregren] --> B[Draft-PR mot main]
     B --> C[Lokala tester samt kod- och säkerhetsgranskning]
     C --> D{Är fynden åtgärdade?}
     D -- Nej --> C

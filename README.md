@@ -48,7 +48,7 @@ These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through A
 
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
-python3 -m venv .venv-docs
+/usr/bin/python3 -m venv .venv-docs
 .venv-docs/bin/python -m pip install -r requirements-docs.txt
 .venv-docs/bin/zensical serve --config-file zensical.toml
 ```
