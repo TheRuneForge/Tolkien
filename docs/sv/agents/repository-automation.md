@@ -103,7 +103,7 @@ Rust installeras från Ubuntu APT utan versionslåsning av paket. Något separat
 
 ### Dokumentation
 
-.github/workflows/docs.yml bygger webbplatsen för dokumentations-PR:er mot dev eller main. En push till main bygger webbplatsen och publicerar den på GitHub Pages. Python 3.14 och venv installeras från Ubuntu APT med major.minor-pinnar på Ubuntu 26.04 LTS; Ubuntu 24.04 tillhandahåller inte dessa Python 3.14-paket; Zensical 0.1.6 och dess pinnade beroenden installeras från PyPI i den isolerade `.venv-docs`. Pages-artefakten laddas endast upp för publiceringskörningen.
+.github/workflows/docs.yml bygger webbplatsen för dokumentations-PR:er mot dev eller main när de öppnas, uppdateras, återöppnas eller markeras Ready for review. Draft-PR:er hoppas över; när en dokumentations-PR markeras Ready startar valideringen utan att en ny push behövs. En push till main bygger webbplatsen och publicerar den på GitHub Pages endast om minst en sökväg i workflow-filens push-filter har ändrats; pushar som bara ändrar källkod utanför filtret publicerar inte om webbplatsen. Python 3.14 och venv installeras från Ubuntu APT med major.minor-pinnar på Ubuntu 26.04 LTS; Ubuntu 24.04 tillhandahåller inte dessa Python 3.14-paket; Zensical 0.1.6 och dess pinnade beroenden installeras från PyPI i den isolerade `.venv-docs`. Pages-artefakten laddas endast upp för publiceringskörningen.
 
 ### Release Please
 

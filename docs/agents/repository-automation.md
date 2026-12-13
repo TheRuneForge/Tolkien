@@ -24,7 +24,7 @@ Rust is installed from Ubuntu APT without package-version pins. There is no sepa
 
 ### Documentation
 
-`.github/workflows/docs.yml` builds the site for documentation pull requests targeting `dev` or `main`. A push to `main` builds the site and deploys it to GitHub Pages only when at least one path listed in the workflow's push filter changes; unrelated source-only pushes do not redeploy the site. Python 3.14 and venv are installed from Ubuntu APT with major.minor pins on Ubuntu 26.04 LTS; Ubuntu 24.04 does not provide these Python 3.14 packages. Zensical 0.1.6 and its fully pinned dependencies are installed from PyPI into the repository-local `.venv-docs/`, the documented exception to the APT-only toolchain rule. The Pages artifact is uploaded only for the deployment run.
+`.github/workflows/docs.yml` builds the site for documentation pull requests targeting `dev` or `main` when they are opened, synchronized, reopened, or marked Ready for review. Draft pull requests are skipped; marking a documentation draft Ready starts validation without requiring another push. A push to `main` builds the site and deploys it to GitHub Pages only when at least one path listed in the workflow's push filter changes; unrelated source-only pushes do not redeploy the site. Python 3.14 and venv are installed from Ubuntu APT with major.minor pins on Ubuntu 26.04 LTS; Ubuntu 24.04 does not provide these Python 3.14 packages. Zensical 0.1.6 and its fully pinned dependencies are installed from PyPI into the repository-local `.venv-docs/`, the documented exception to the APT-only toolchain rule. The Pages artifact is uploaded only for the deployment run.
 
 ### Release Please
 

@@ -50,7 +50,7 @@ Instruktionerna förutsätter Ubuntu 26.04 LTS, som tillhandahåller Python 3.14
 
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
-python3 -m venv .venv-docs
+/usr/bin/python3 -m venv .venv-docs
 .venv-docs/bin/python -m pip install -r requirements-docs.txt
 .venv-docs/bin/zensical serve --config-file zensical.toml
 ```
@@ -67,6 +67,40 @@ Dokumentationen kan byggas lokalt med `.venv-docs/bin/zensical build --config-fi
 - Lägg till stöd stegvis och validera varje dokumentvariant från början till slut.
 
 Se [CONTRIBUTING.md](CONTRIBUTING.md) för lokala kontroller och commit-konventioner.
+
+## Sponsorer och stöd till öppen källkod
+
+<p align="center">
+  <a href="https://www.coderabbit.ai/oss">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://www.coderabbit.ai/content/assets/white-typemark.svg">
+      <img src="https://www.coderabbit.ai/content/assets/orange-typemark.svg" width="280" alt="CodeRabbit">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><strong>CodeRabbit · Stöd för kodgranskning i projekt med öppen källkod</strong><br>
+AI-baserade pull request-granskningar genom CodeRabbits open source-program för kvalificerade publika repos.</p>
+
+> **Transparens:** Produktåtkomst, kostnadsfria abonnemang och behörighet till open source-program är inte samma sak som direkt ekonomiskt stöd. Avsnittet innebär inte att en leverantör bidrar med pengar eller står bakom projektet, om det inte uttryckligen anges.
+
+### Verktyg och tjänster
+
+| Område | Leverantör | Stöd eller erbjudande |
+| --- | --- | --- |
+| Kodgranskning och AI | [DeepSource](https://deepsource.com/pricing/) | Open source-abonnemang för publika repos; AI Review och Autofix debiteras efter användning. |
+| Kodgranskning och AI | [OpenAI / Codex](https://developers.openai.com/community/codex-for-oss) | Codex for Open Source tar emot ansökningar från projektunderhållare; förmåner beror på urval. |
+| Kodgranskning och AI | [Anthropic / Claude](https://claude.com/contact-sales/claude-for-oss) | Claude for Open Source erbjuder förmåner till utvalda kvalificerade underhållare. |
+| Säkerhet och kvalitet | [Semgrep](https://semgrep.dev/pricing/) | Free Edition för kod- och leveranskedjeanalys; begränsningar beror på abonnemang. |
+| Säkerhet och kvalitet | [Socket](https://socket.dev/use-case/open-source-security) | Riskanalys av beroenden med en valfri lokal brandväggsprodukt. |
+| Säkerhet och kvalitet | [SonarSource](https://www.sonarsource.com/open-source/) | Open source-erbjudande för SonarQube Cloud för kvalificerade projekt. |
+| Säkerhet och kvalitet | [Mend / Renovate](https://github.com/apps/renovate) | Kostnadsfri Renovate GitHub-app för publika och privata repos; kan även driftas själv. |
+| Infrastruktur | [Cloudflare](https://www.cloudflare.com/lp/project-alexandria/) | Project Alexandria-krediter för kvalificerade projekt; Workers Builds har också en kostnadsfri kvot. |
+| Infrastruktur | [Docker](https://www.docker.com/community/open-source-application/) | Sponsringsprogram för projekt med öppen källkod; godkännande krävs. |
+| Infrastruktur och samarbete | [GitHub](https://github.com/) | Värdtjänst för repos och samarbetsverktyg. GitHub Sponsors är en finansieringsplattform, inte sponsring från GitHub. |
+| Samarbete | [Slack](https://slack.com/pricing) | Kostnadsfritt abonnemang för teamsamarbete; en allmän kostnadsfri nivå, inte ett särskilt open source-stöd. |
+
+Verktygen och erbjudandena ovan är gemensamma erkännanden för organisationen; tillgänglighet, behörighet och begränsningar varierar mellan leverantörer och kan ändras. Alla produkter är inte nödvändigtvis aktiverade i varje repo.
 
 ## Licens
 
