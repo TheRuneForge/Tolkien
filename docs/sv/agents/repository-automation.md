@@ -109,6 +109,14 @@ Rust installeras från Ubuntu APT utan versionslåsning av paket. Något separat
 
 .github/workflows/release-please.yml körs vid pushar till main. Det underhåller release-PR:en med Conventional Commits. När release-PR:en mergas skapas versionstaggen och GitHub-releasen. Projektet publiceras inte till crates.io.
 
+## Automatisering för beroendebotar
+
+Dependabot- och Renovate-PR:ar godkänns automatiskt av `.github/workflows/dependabot-automerge.yml`. Dependabot aktiverar GitHubs auto-merge med squash för uppdateringar som inte är SemVer-major. Major-uppdateringar lämnas manuella.
+
+Renovate använder repots `renovate.json`. Minor- och patchuppdateringar använder PR-baserad auto-merge med squash när obligatoriska kontroller och godkännanden är uppfyllda. Major-uppdateringar lämnas manuella. Renovate uppdaterar sina PR-grenar när de ligger efter målgrenen genom `rebaseWhen: behind-base-branch`.
+
+Dependabots inbyggda rebase-funktion är fortsatt aktiverad (standardbeteendet). Den uppdaterar beroende-PR:ar när beroendeversioner ändras eller konflikter uppstår, men garanterar inte en omedelbar rebase vid varje push till målgrenen. Renovates uttryckliga inställning hanterar det fallet. Ingen av botarna får kringgå branch protection eller obligatoriska statuskontroller.
+
 ## Beroenden och låsning av actions
 
 Dependabot uppdaterar Cargo-beroenden, de pinnade Python-kraven för Zensical och GitHub Actions varje vecka, med sju dagars cooldown. Minor- och patchuppdateringar grupperas.
