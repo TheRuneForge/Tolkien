@@ -30,7 +30,8 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 
 | Package | Pin | Release version | Component | Installed by |
 |---|---|---|---|---|
-| `mkdocs` | `1.6.*` | `1.6.1+dfsg1-2` | universe | `docs.yml` |
+| `python3` | `3.14.*` | `3.14.3-0ubuntu2` | universe | `docs.yml` |
+| `python3-venv` | `3.14.*` | `3.14.3-0ubuntu2` | universe | `docs.yml` |
 | `rustc` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
 | `rustc-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | main | `ci.yml` |
 | `cargo` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
@@ -40,7 +41,7 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 | `rust-clippy` | `1.93.*` | `1.93.1ubuntu1` | universe | `ci.yml` |
 | `rust-1.93-clippy` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | universe | `ci.yml` |
 
-`rustc`, `cargo`, `rustfmt` and `rust-clippy` hold no program themselves: they depend on the package that does (`rustc-1.93`, `cargo-1.93`, `rustfmt-1.93`, `rust-1.93-clippy`). Those are pinned too, so the pin holds the compiler version and not only the name. `mkdocs` brings its Python dependencies from the archive; they are not pinned.
+`rustc`, `cargo`, `rustfmt` and `rust-clippy` hold no program themselves: they depend on the package that does (`rustc-1.93`, `cargo-1.93`, `rustfmt-1.93`, `rust-1.93-clippy`). Those are pinned too, so the pin holds the compiler version and not only the name.
 
 ## How Ubuntu changes a release
 
@@ -66,7 +67,7 @@ So within a release the upstream version of these packages mostly does not chang
 
 - A pinned package stays on its major.minor version for the life of the release. A new patch release or Ubuntu revision that the archive publishes is taken on the next job run. A new major.minor (for example Rust 1.94) is never taken until the pin is changed.
 - The packages the pinned ones depend on follow the archive, including its security updates.
-- A tool that is not in the Ubuntu archive is not used. That is why the documentation is built with MkDocs and the repository has no Semgrep workflow: neither Zensical nor Semgrep is in the Ubuntu 26.04 archive (checked in `dists/resolute` on 2026-12-01).
+- A tool that is not in the Ubuntu archive is not used. The documentation is the exception: Zensical comes from PyPI (`requirements-docs.txt`). The repository has no Semgrep workflow, because Semgrep is not in the Ubuntu 26.04 archive (checked in `dists/resolute` on 2026-12-01).
 
 ## Changing a version
 
