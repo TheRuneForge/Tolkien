@@ -41,7 +41,7 @@ Do not transfer project coordination, test management, security follow-up or rem
 
 1. Open every change as a Draft pull request. Draft is the active work state.
 2. While it is Draft, inspect the complete change and run relevant local tests, linters, code review and security review. Fix findings locally and batch related changes.
-3. When implementation is complete and local validation passes, mark the PR Ready for review. Do not enable auto-merge or merge unless the owner explicitly approves that specific PR.
+3. When implementation is complete and local validation passes, mark the PR Ready for review. Do not enable auto-merge or merge unless the owner explicitly approves that specific PR. The owner has explicitly pre-approved the dependency-bot exception documented below; it does not authorize auto-merge for any other PR.
 4. **CodeRabbit review gate:**
    - Require a completed CodeRabbit review of the current PR head before considering review complete. A `SKIPPED` result, rate-limit reply, or green check without a review submission is not a review.
    - If automatic review does not start, use the Trigger review checkbox in CodeRabbit's status comment or comment `@coderabbitai review`. Use `@coderabbitai full review` only when CodeRabbit says the latest commit was already reviewed and a full pass is needed.
@@ -49,12 +49,23 @@ Do not transfer project coordination, test management, security follow-up or rem
    - If rate-limited, check availability once, wait for the included allowance to replenish, then issue one review trigger. Follow up until an actual review is published. Do not repeatedly trigger reviews or push commits to consume the allowance.
    - Do not use paid or on-demand review credits. Wait for the included allowance unless the owner explicitly approves a cost.
 5. If a finding requires a change, return the PR to Draft, fix the complete set of open findings in one coherent signed commit and one push, validate locally, then mark it Ready and obtain a fresh review. Never push new work to a Ready PR.
-6. Merge only after the owner explicitly approves that specific PR. If auto-merge is explicitly approved, enable it only after the current-head review is complete, findings have been resolved or explicitly assessed, required checks are green, and required human approvals are present. Bind it to the reviewed SHA. Never bypass or weaken required protections.
+6. Merge only after the owner explicitly approves that specific PR, except for the pre-approved dependency-bot policy below. For other PRs, if auto-merge is explicitly approved, enable it only after the current-head review is complete, findings have been resolved or explicitly assessed, required checks are green, and required human approvals are present. Bind it to the reviewed SHA. Never bypass or weaken required protections.
 7. Work unrelated to an open PR goes in a new Draft PR. Do not create a new PR merely to move unfinished work elsewhere.
 8. A PR gets at most two fix rounds. If it is still wrong after the second, stop iterative pushes, perform a full re-analysis and reconsider or redesign the change on a new branch.
 9. After dev is retired, feature and maintenance PRs target main. Never push directly to a protected branch or merge an owner-controlled PR.
 10. Do not manually merge PRs or use merge/rebase commits. Use squash when the owner has approved the merge. There is no merge queue; do not add one or add `merge_group` triggers unless the owner explicitly asks.
 11. Never rewrite or force-push shared branch history. If a defect is found after merge, fix it with a new corrective PR.
+
+## Dependency-bot auto-merge exception
+
+The owner has explicitly authorized automatic approval/auto-merge for Dependabot and Renovate dependency pull requests. This is a narrow repository policy exception to the owner-approval rule above:
+
+- Minor and patch updates may be auto-merged with squash after the platform's required checks and protections are satisfied.
+- Major updates remain manual and must not be auto-merged.
+- The dependency-bot workflow approves Dependabot and Renovate PRs. Dependabot auto-merge is enabled only for non-major updates; Renovate auto-merge is limited to minor and patch updates.
+- Renovate uses PR-based platform auto-merge; it must not merge directly from a branch.
+- Keep dependency branches current: Dependabot's built-in rebasing remains enabled; Renovate rebases when its branch is behind the base branch.
+- This exception does not authorize bypassing branch protection, required status checks, or any required protection rule. It does not apply to ordinary contributor or agent PRs.
 
 ## Zensical exception
 
