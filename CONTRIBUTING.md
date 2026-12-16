@@ -12,19 +12,22 @@ Before opening a pull request, run:
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-targets --all-features
-cargo build --all-targets --all-features
 ```
 
 Documentation can be previewed locally with:
 
+Use the TOML configuration in `zensical.toml`; do not switch this build back to YAML while the pinned PyYAML dependency is affected by CVE-2026-142207.
+
+These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through APT. Ubuntu 24.04 does not provide these Python 3.14 packages.
+
 ```sh
-python3 -m venv .venv-docs
-.venv-docs/bin/pip install --no-deps -r requirements-docs.txt
-.venv-docs/bin/zensical serve
+sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
+/usr/bin/python3 -m venv .venv-docs
+.venv-docs/bin/python -m pip install --disable-pip-version-check -r requirements-docs.txt
+.venv-docs/bin/zensical serve --config-file zensical.toml
 ```
 
-Build the documentation with `.venv-docs/bin/zensical build --strict --clean`.
-
+Build the documentation with `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`.
 ## Commit messages and semantic versioning
 
 Use [Conventional Commits](https://www.conventionalcommits.org/):

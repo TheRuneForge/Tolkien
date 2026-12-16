@@ -5,14 +5,14 @@ This page is for coding agents and maintainers. Read it before you change a runn
 ## The rule
 
 - Every job on Linux runs on `ubuntu-latest`, which is Ubuntu 26.04 LTS (Resolute Raccoon, released April 2026). Do not write a fixed label such as `ubuntu-26.04`.
-- A workflow installs only APT packages from the Ubuntu archive. No `pip`, no `npm`, no downloaded binaries, no container images, and no toolchain actions. The only other things a workflow uses are the GitHub-hosted actions pinned by commit SHA (checkout, labeler, Pages, Release Please and similar). They are not installed on the runner as packages.
-- A package is pinned to the Ubuntu major.minor version, written with a wildcard in the `apt-get install` command (`package=X.Y.*`) and listed in the table below. The revision after that (the patch level and the Ubuntu revision, such as `ubuntu0.2`) floats: a job takes the newest one that `resolute`, `resolute-updates` and `resolute-security` offer, which is what unattended upgrades would take on a machine. Nothing else installs, checks or updates these packages: no script, no test, no bot.
-- What the pinned packages depend on is resolved by apt from the archive as it is when the job runs, including the archive's security updates. `--allow-downgrades` is in the command because the runner image can already hold a newer version of a pinned package, and the pin has to win.
+- Workflows install runner packages from the Ubuntu APT archive. The documentation workflow also installs Zensical and its fully pinned Python dependencies from PyPI into the isolated repository-local `.venv-docs`; this is the sole Python-package exception. No npm, downloaded binaries, container images or toolchain actions are used. GitHub-hosted actions are pinned by commit SHA and are not installed as runner packages.
+- The documentation workflow pins the Ubuntu Python packages to major.minor with wildcards (`python3=3.14.*` and `python3-venv=3.14.*`). Their Ubuntu revision floats to the newest version in `resolute`, `resolute-updates` or `resolute-security`. Rust packages in `ci.yml` are installed from APT without version pins.
+- Dependencies of the pinned Python packages are resolved by APT from the archive as the job runs, including published security updates. `--allow-downgrades` is used because the runner image can already hold a newer version of a pinned package, and the pin has to win.
 - `-o Acquire::Retries=3` makes apt retry a download that fails. Without it a single dropped connection to the archive fails the job (it did, on `security.ubuntu.com`).
 - `echo /usr/bin >> "$GITHUB_PATH"` makes the installed programs come before the toolchains the runner image ships itself.
 - Do not use `setup-node`, `setup-python`, `dtolnay/rust-toolchain` or similar actions for a toolchain.
-- Dependabot does not manage these packages: it has no APT ecosystem. It updates the Cargo dependencies and the workflow actions (`.github/dependabot.yml`).
-- The code must build with the pinned toolchain: `rust-version` in `Cargo.toml` is the pinned Rust major.minor (1.93), and edition 2024 needs at least 1.85.
+- Dependabot does not manage APT packages. It updates Cargo dependencies, the pinned Zensical requirements in `requirements-docs.txt`, and workflow actions (`.github/dependabot.yml`).
+- Rust is installed from Ubuntu APT without package-version pins. `rust-version` in `Cargo.toml` is the minimum supported Rust version (currently 1.93), not an APT package pin; edition 2024 needs at least 1.85.
 
 ## Reference: what Ubuntu says is new in 26.04
 
@@ -30,18 +30,10 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 
 | Package | Pin | Release version | Component | Installed by |
 |---|---|---|---|---|
-| `python3` | `3.14.*` | `3.14.3-0ubuntu2` | universe | `docs.yml` |
+| `python3` | `3.14.*` | `3.14.3-0ubuntu2` | main | `docs.yml` |
 | `python3-venv` | `3.14.*` | `3.14.3-0ubuntu2` | universe | `docs.yml` |
-| `rustc` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
-| `rustc-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | main | `ci.yml` |
-| `cargo` | `1.93.*` | `1.93.1ubuntu1` | main | `ci.yml` |
-| `cargo-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | main | `ci.yml` |
-| `rustfmt` | `1.93.*` | `1.93.1ubuntu1` | universe | `ci.yml` |
-| `rustfmt-1.93` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | universe | `ci.yml` |
-| `rust-clippy` | `1.93.*` | `1.93.1ubuntu1` | universe | `ci.yml` |
-| `rust-1.93-clippy` | `1.93.*` | `1.93.1+dfsg-0ubuntu6` | universe | `ci.yml` |
 
-`rustc`, `cargo`, `rustfmt` and `rust-clippy` hold no program themselves: they depend on the package that does (`rustc-1.93`, `cargo-1.93`, `rustfmt-1.93`, `rust-1.93-clippy`). Those are pinned too, so the pin holds the compiler version and not only the name.
+The Python packages above provide the interpreter and venv used by `docs.yml`. Zensical and its dependencies are installed separately from the pinned `requirements-docs.txt` into `.venv-docs`. Rust packages are not pinned by the workflow.
 
 ## How Ubuntu changes a release
 
@@ -49,9 +41,9 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 2. **What is allowed into `-updates`.** Ubuntu's Stable Release Update rules ([Requirements](https://ubuntu.com/project/docs/SRU/reference/requirements)) allow updates for high-impact bugs: severe regressions, loss of user data, and packages that stop working because their environment changed. A few safe cases are added, such as an obviously safe patch to an application. New upstream versions with new features are not updated; a backport is requested instead. A new upstream microrelease (a bug-fix release such as 3.14.3 to 3.14.4) is acceptable when all of its changes qualify.
 3. **Security fixes are a separate track** run by Ubuntu's security team and published in `-security`. They are outside the SRU process.
 4. **Main and Universe.** Packages in Main get standard security maintenance, for 26.04 until May 2031. Security coverage for Universe comes through Expanded Security Maintenance with Ubuntu Pro, until May 2036 ([Ubuntu release cycle](https://ubuntu.com/about/release-cycle)). The "Component" column says which packages here are Universe. Universe packages are not all left without updates: in 24.04 `python3-pip`, `python3-venv`, `rustfmt` and `rust-clippy` received them, while `nodejs`, `npm` and `pipx` received none.
-5. **Rust is delivered as versioned packages.** `rustc` is a thin package for the default version (1.93 on 26.04). Ubuntu lists 1.91, 1.92 and 1.93 as available on 26.04 ([Available Rust versions](https://ubuntu.com/developers/docs/reference/availability/rust)). A newer compiler arrives as a new package name (`rustc-1.9x`), not as a new version of `rustc`.
+5. **Rust is installed without a version pin.** The workflow installs Ubuntu default `rustc`, `cargo`, `rustfmt` and `rust-clippy` packages. Ubuntu also offers versioned compiler packages such as 1.91, 1.92 and 1.93 on 26.04 ([Available Rust versions](https://ubuntu.com/developers/docs/reference/availability/rust)), but this repository does not install those versioned packages.
 
-Examples of how Ubuntu changes a package within a release, read from the archive on 2026-11-30 (the Python rows are examples only; no workflow pins Python):
+Examples of how Ubuntu changes a package within a release, read from the archive on 2026-11-30 (the Python rows illustrate patch-level revisions; the documentation workflow pins Python to major.minor):
 
 | Release | Package | Release version | In updates and security |
 |---|---|---|---|
@@ -65,12 +57,12 @@ So within a release the upstream version of these packages mostly does not chang
 
 ## What a pin means here
 
-- A pinned package stays on its major.minor version for the life of the release. A new patch release or Ubuntu revision that the archive publishes is taken on the next job run. A new major.minor (for example Rust 1.94) is never taken until the pin is changed.
+- The Python packages pinned by `docs.yml` stay on major.minor 3.14 while taking newer patch and Ubuntu security revisions. Rust packages are not pinned, so the version offered by the Ubuntu archive can move.
 - The packages the pinned ones depend on follow the archive, including its security updates.
-- A tool that is not in the Ubuntu archive is not used. The documentation is the exception: Zensical comes from PyPI (`requirements-docs.txt`). The repository has no Semgrep workflow, because Semgrep is not in the Ubuntu 26.04 archive (checked in `dists/resolute` on 2026-12-01).
+- A tool that is not in the Ubuntu archive is used only when an explicit exception is documented. Zensical is the documented exception: it is installed from PyPI into `.venv-docs` using the pinned `requirements-docs.txt`. Semgrep is not used because it is not in the Ubuntu 26.04 archive (checked in `dists/resolute` on 2026-12-01).
 
 ## Changing a version
 
-- **Within 26.04.** Look up the major.minor in the archive, change it in every `apt-get install` command that names the package and in the table above, in the same pull request. Packages that Ubuntu builds together take the same major.minor: `rustc`, `rustc-1.93`, `cargo`, `cargo-1.93`, `rustfmt`, `rustfmt-1.93`, `rust-clippy` and `rust-1.93-clippy`; a pin on only one of them makes `apt-get install` fail or mixes compiler versions. Change `rust-version` in `Cargo.toml` with them. The version is on `https://packages.ubuntu.com/resolute-updates/<package>` (or `resolute-security`), in `apt-cache policy <package>` on a 26.04 machine, or in `http://archive.ubuntu.com/ubuntu/dists/resolute-updates/<main|universe>/binary-amd64/Packages.gz`.
-- **A new release.** When GitHub moves `ubuntu-latest` to the next LTS, a pinned major.minor may not exist there and `apt-get install` fails. That failure is the signal. Look up the versions in the new release the same way, change the pins, `rust-version` and this page.
+- **Within 26.04.** For pinned Python packages, look up the major.minor in the archive and change the `apt-get install` command and table above in the same pull request. Update `requirements-docs.txt` separately when changing Zensical or its Python dependencies. Rust is deliberately unpinned; change the minimum in `Cargo.toml` only when the project adopts a newer minimum. Check `https://packages.ubuntu.com/resolute-updates/<package>` (or `resolute-security`), `apt-cache policy <package>` on a 26.04 machine, or the matching Ubuntu archive index for exact package versions.
+- **A new release.** When GitHub moves `ubuntu-latest` to the next LTS, the pinned Python major.minor may not exist there and `apt-get install` fails. That failure is the signal. Look up the Python package versions in the new release, change the pins and this page. Rust remains unpinned; review the archive default Rust version and update the Cargo minimum only if the project adopts it.
 - Nothing checks the pins automatically.

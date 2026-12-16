@@ -4,4 +4,4 @@
 - `tests/application.rs` tests the executable.
 - `docs/` is the documentation site. `docs/agents/` holds notes for coding agents and is not published.
 - `sv/` holds the Swedish copies of the documentation.
-- `.github/` holds the workflows below, and `CODEOWNERS`.
+- `.github/` holds the repository workflows and automation configuration.

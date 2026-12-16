@@ -1,9 +1,15 @@
+# Keep configuration in TOML: PyYAML 6.0.4 remains a transitive dependency,
+# but CVE-2026-142207 affects YAML parsing. Do not re-enable YAML-based
+# configuration or data extensions until an upstream fix is released.
 [project]
 site_name = "Tolkien"
 site_description = "Adaptive, modular document interpretation and rendering engine"
+site_url = "https://theruneforge.github.io/Tolkien/"
 repo_url = "https://github.com/TheRuneForge/Tolkien"
+repo_name = "TheRuneForge/Tolkien"
 exclude_docs = """
 agents/
+sv/agents/
 """
 nav = [
   { "Home" = "index.md" },
@@ -25,23 +31,37 @@ nav = [
 ]
 
 [project.theme]
+name = "material"
+variant = "modern"
 language = "en"
 font = false
 features = [
   "content.code.copy",
   "navigation.footer",
+  "navigation.path",
+  "navigation.sections",
   "navigation.top",
   "search.highlight",
+  "search.suggest",
+  "toc.follow",
 ]
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
+primary = "indigo"
+accent = "teal"
+
+[project.theme.palette.toggle]
+icon = "lucide/sun"
+name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-toggle.icon = "lucide/moon"
-toggle.name = "Switch to light mode"
+primary = "indigo"
+accent = "teal"
+
+[project.theme.palette.toggle]
+icon = "lucide/moon"
+name = "Switch to light mode"
