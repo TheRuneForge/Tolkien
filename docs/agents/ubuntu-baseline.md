@@ -30,8 +30,8 @@ Versions were read from the Ubuntu archive indexes (`dists/resolute`, `dists/res
 
 | Package | Pin | Release version | Component | Installed by |
 |---|---|---|---|---|
-| `python3` | `3.14.*` | `3.14.4-1` | main | `docs.yml` |
-| `python3-venv` | `3.14.*` | `3.14.4-1` | universe | `docs.yml` |
+| `python3` | `3.14.*` | `3.14.3-0ubuntu2` | main | `docs.yml` |
+| `python3-venv` | `3.14.*` | `3.14.3-0ubuntu2` | universe | `docs.yml` |
 
 The Python packages above provide the interpreter and venv used by `docs.yml`. Zensical and its dependencies are installed separately from the pinned `requirements-docs.txt` into `.venv-docs`. Rust packages are not pinned by the workflow.
 

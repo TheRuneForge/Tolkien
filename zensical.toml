@@ -7,11 +7,33 @@ site_description = "Adaptive, modular document interpretation and rendering engi
 site_url = "https://theruneforge.github.io/Tolkien/"
 repo_url = "https://github.com/TheRuneForge/Tolkien"
 repo_name = "TheRuneForge/Tolkien"
-exclude_docs = "agents/"
+exclude_docs = """
+agents/
+sv/agents/
+"""
+nav = [
+  { "Home" = "index.md" },
+  { "Current status" = "current-status.md" },
+  { "Build and run" = "build-and-run.md" },
+  { "Repository layout" = "repository-layout.md" },
+  { "Continuous integration" = "continuous-integration.md" },
+  { "Documentation" = "documentation.md" },
+  { "Development principles" = "development-principles.md" },
+  { "License" = "license.md" },
+  { "Svenska: Start" = "svenska/index.md" },
+  { "Svenska: Nuvarande status" = "svenska/nuvarande-status.md" },
+  { "Svenska: Bygga och köra" = "svenska/bygga-och-kora.md" },
+  { "Svenska: Repots uppbyggnad" = "svenska/repots-uppbyggnad.md" },
+  { "Svenska: Kontinuerlig integration" = "svenska/kontinuerlig-integration.md" },
+  { "Svenska: Dokumentation" = "svenska/dokumentation.md" },
+  { "Svenska: Utvecklingsprinciper" = "svenska/utvecklingsprinciper.md" },
+  { "Svenska: Licens" = "svenska/licens.md" },
+]
 
 [project.theme]
 name = "material"
 variant = "modern"
+language = "en"
 font = false
 features = [
   "content.code.copy",

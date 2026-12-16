@@ -40,23 +40,22 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 | Documentation (`docs.yml`) | Bygger dokumentations-PR:ar och publicerar GitHub Pages från `main` |
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 
-Workflow-actions använder valda release-taggar; upplösta commit-SHA:er registreras i `actions.lock`. Det finns ingen merge queue: när `dev` har tagits bort integreras utveckling och underhåll genom pull requests mot `main`.
+Workflow-actions använder valda release-taggar; upplösta commit-SHA:er registreras i `.github/workflows/actions.lock`. Det finns ingen merge queue: när `dev` har tagits bort integreras utveckling och underhåll genom pull requests mot `main`.
 
 ## Dokumentation
 
-Projektets dokumentation byggs med [Zensical](https://zensical.org/), installerat från PyPI i repots separata .venv-docs/. Detta är det enda dokumenterade undantaget från regeln om APT-only; Python och venv kommer fortfarande från Ubuntus APT-arkiv.
+Projektets dokumentation byggs med [Zensical](https://zensical.org/), installerat från PyPI i repots lokala `.venv-docs/`. Detta är det dokumenterade undantaget från regeln om APT-only; Python och venv kommer fortfarande från Ubuntus APT-arkiv.
 
 Instruktionerna förutsätter Ubuntu 26.04 LTS, som tillhandahåller Python 3.14 via APT. Ubuntu 24.04 innehåller inte dessa Python 3.14-paket.
 
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
 /usr/bin/python3 -m venv .venv-docs
-.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/python -m pip install --disable-pip-version-check -r requirements-docs.txt
 .venv-docs/bin/zensical serve --config-file zensical.toml
 ```
 
-Dokumentationen kan byggas lokalt med `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`. Ändringar byggs i pull requests och publiceras på GitHub Pages från `main`.
-
+Dokumentationen kan byggas lokalt med `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`. Dokumentationsändringar byggs i pull requests och publiceras på GitHub Pages från `main`.
 ## Utvecklingsprinciper
 
 - Anpassa bearbetning och presentation efter de egenskaper som upptäcks i varje dokument.

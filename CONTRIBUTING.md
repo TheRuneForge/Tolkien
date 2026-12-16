@@ -23,12 +23,11 @@ These instructions target Ubuntu 26.04 LTS, which provides Python 3.14 through A
 ```sh
 sudo apt-get -o Acquire::Retries=3 install --allow-downgrades --yes --no-install-recommends 'python3=3.14.*' 'python3-venv=3.14.*'
 /usr/bin/python3 -m venv .venv-docs
-.venv-docs/bin/python -m pip install -r requirements-docs.txt
+.venv-docs/bin/python -m pip install --disable-pip-version-check -r requirements-docs.txt
 .venv-docs/bin/zensical serve --config-file zensical.toml
 ```
 
 Build the documentation with `.venv-docs/bin/zensical build --config-file zensical.toml --strict --clean`.
-
 ## Commit messages and semantic versioning
 
 Use [Conventional Commits](https://www.conventionalcommits.org/):
