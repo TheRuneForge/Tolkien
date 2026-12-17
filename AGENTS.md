@@ -2,13 +2,20 @@
 
 ## Mindset
 
-Automated reviews and code scanning run only after
-"Ready for review". They confirm finished work; they
-are not a way to find faults. Find and fix every fault
-yourself while the pull request is a draft.
+Draft is exclusively for implementation and the author's own checks. External human reviews and external CI/code-scanning checks belong after the pull request is marked Ready for review. Draft is not a debugging channel for GitHub infrastructure or review bots. Find and fix defects with local tools.
+
+## Delivery ownership
+
+Own the complete delivery lifecycle. In Draft, complete the implementation and all available owner-controlled reviews and validations. After Ready, follow external human reviews and required-check results through completion. Track the full change, findings, dependencies, configuration and repository-level risks; do not transfer coordination or follow-up work to the owner.
+
+Completion requires the full change to be reviewed, all available owner-controlled checks to pass, external human reviews to address the exact current head, required external checks to pass, security and dependency findings to be resolved or explicitly assessed with evidence, and the final pull-request state to be verified. A green check or approval on an older commit is not evidence for the current head.
+
+If a required tool, permission, data source or equivalent validation is unavailable, state exactly what could not be checked and why. Never claim a review or check was completed when it was not. Do not substitute guesses for missing evidence.
 
 ## Principles
 
+- Do not trigger CodeRabbit or another external review bot unless the owner explicitly authorizes that bot for that specific pull request. Never bypass an owner-disabled setting.
+- Never authorize a bot to auto-fix, commit, push, open pull requests, or change repository settings unless the owner explicitly approves it.
 - Do exactly what is asked. No extra files, tools,
   languages or rule changes.
 - Look it up before you say it. Before you state a
@@ -35,33 +42,23 @@ yourself while the pull request is a draft.
 
 ## Pull requests
 
-1. Open every pull request as a draft.
-2. While it is a draft, run your own checks: tests,
-   linters, code reviews and security reviews. Repeat
-   until none of them has any findings left.
-3. Only then mark it "Ready for review".
-4. Never push to a pull request that is ready for
-   review. Convert it back to draft, make the changes
-   there, and repeat steps 2 and 3.
-5. Work that is unrelated to an open pull request goes
-   in a new draft pull request.
-6. A pull request gets at most two review rounds. If
-   it is still wrong after the second, convert it back
-   to draft, run code review and security review until
-   no findings are left. From this point make a full
-   analysis of the code, rewrite it from the ground up
-   if that's necessary. Using GitHub infrastructure
-   and review bots as debugging tools is strictly
-   prohibited. Stand on your own two feet or don't
-   bother at all.
+1. Open every change as a Draft pull request. Draft is the active implementation state.
+2. **Draft means own work and own checks only.** While Draft, inspect the complete change and run the full set of relevant checks using available local or owner-controlled tools: code review, security review, dependency review, tests, linters, type checks, builds, documentation validation and configuration checks as applicable. Fix findings locally and repeat the relevant checks until they pass.
+3. Do not use GitHub Actions, CI, external code-scanning services, external review bots or GitHub-hosted review infrastructure as debugging tools. Do not trigger or request external reviews while the PR is Draft. If a platform automatically runs a check despite Draft status, do not use that run to debug or iterate; report the configuration discrepancy.
+4. If a required own-check tool, permission, data source or equivalent capability is missing or unavailable, state the exact limitation. Use an alternative only when it provides equivalent evidence. Never claim full review or successful validation when a check was not performed.
+5. Mark the PR Ready for review only after implementation is complete and all available own checks have passed. **Ready is the handoff to external reviewers and external checks, not a debugging switch.** Never mark Ready merely to start, rerun or troubleshoot CI, code scanning or a review bot.
+6. After Ready, allow configured external human reviews and required CI/code-scanning checks to run against the exact current PR head. Follow up on their results. A missing, skipped, failed or unavailable check is a blocker to report, not a reason to use external infrastructure for debugging. Do not treat results from an older head as current.
+7. If an external review or required check identifies a finding that needs a code change, convert the PR back to Draft before editing. Fix the complete relevant set of findings, run the affected own checks again, then mark Ready for a fresh external human review and fresh checks. Never push new work while the PR is Ready.
+8. Do not trigger CodeRabbit or another external review bot unless the owner explicitly authorizes that bot for that specific PR. In particular, do not bypass an owner-disabled CodeRabbit setting or use paid/on-demand review credits without explicit approval. A bot review is not a prerequisite unless the owner explicitly requires it.
+9. Do not enable auto-merge or merge unless the owner explicitly approves that specific PR. Follow repository protections; never bypass or weaken them.
+10. Work unrelated to an open PR goes in a separate Draft PR. Do not create duplicate PRs or move unfinished work to a new PR merely to avoid completing the current one.
+11. Never rewrite or force-push shared branch history. If a defect is found after merge, fix it with a new corrective PR.
 
 ## Findings
 
 - Fix a finding with a code change.
 - Resolve a thread only when the finding is fixed, or
   shown to be wrong with evidence.
-- Do not make policy changes. Questions about policy
-  are ignored.
 
 ## Repository and documentation
 
