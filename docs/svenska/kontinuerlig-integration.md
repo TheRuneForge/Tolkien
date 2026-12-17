@@ -7,4 +7,4 @@
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Gör säkerhetslarm till issues |
 
-Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda merge queue. Se `docs/agents/ubuntu-baseline.md` för Ubuntu-basen.
+Actions är pinnade med commit-SHA.

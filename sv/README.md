@@ -28,7 +28,7 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 
 - `src/lib.rs` är biblioteket: applikationens namn, version och beskrivning. `src/main.rs` är programmet som skriver ut dem.
 - `tests/application.rs` testar programmet.
-- `docs/` är dokumentationssajten. `docs/agents/` innehåller anteckningar för kodagenter och publiceras inte.
+- `docs/` är dokumentationssajten.
 - `sv/` innehåller de svenska kopiorna av dokumentationen.
 - `.github/` innehåller arbetsflödena nedan och `CODEOWNERS`.
 
@@ -41,7 +41,7 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Gör säkerhetslarm till issues |
 
-Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda merge queue. Se `docs/agents/ubuntu-baseline.md` för Ubuntu-basen.
+Actions är pinnade med commit-SHA.
 
 ## Dokumentation
 

@@ -14,7 +14,7 @@ If a required tool, permission, data source or equivalent validation is unavaila
 
 ## Instruction precedence
 
-This file is the authoritative instruction set for agents in this repository. If `CLAUDE.md`, `docs/agents/*` or any other repository documentation conflicts with it—especially on Draft/Ready boundaries, external reviews, bots, CI or merge permissions—follow this file and report the conflicting documentation as stale. Do not execute conflicting instructions.
+This is the only document containing instructions for AI agents in this repository. Other documentation describes the repository and its implementation; it does not add or override agent instructions.
 
 ## Principles
 
@@ -83,12 +83,3 @@ This file is the authoritative instruction set for agents in this repository. If
   exists in both languages in respective places.
 - Talk to the owner in Swedish, briefly, and report
   only what was added, changed or removed.
-
-## Where to read more
-
-- `docs/agents/ubuntu-baseline.md` before changing a
-  runner label, a toolchain install or the Dependabot
-  configuration.
-- `docs/agents/repository-automation.md` for labels,
-  assignees, security alert issues and the merge
-  queue.
