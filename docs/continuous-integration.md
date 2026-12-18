@@ -7,4 +7,4 @@
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
 
-Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue.
+Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
