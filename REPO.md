@@ -19,3 +19,7 @@
 - Keep this file focused on repository facts, conventions, architecture and documentation/tooling requirements. Agent behavior and task execution rules belong in `AGENTS.md`.
 
 - Do not put personal information in code or documentation; use generic placeholders only.
+
+## Ubuntu toolchain reference
+
+- Read `docs/agents/ubuntu-baseline.md` before changing runner labels, toolchain installation, Ubuntu package pins, or documentation-tool installation.
