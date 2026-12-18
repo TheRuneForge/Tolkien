@@ -26,6 +26,19 @@
 
 - Do not put personal information in code or documentation; use generic placeholders only.
 
-## Ubuntu toolchain reference
+## Ubuntu toolchain
 
-- Read `docs/agents/ubuntu-baseline.md` before changing runner labels, toolchain installation, Ubuntu package pins, or documentation-tool installation.
+Linux jobs use ubuntu-latest (Ubuntu 26.04 LTS). Keep that floating runner label; do not replace it with a fixed release label. System toolchains come from Ubuntu APT and are pinned to MAJOR.MINOR.*. Patch levels and Ubuntu revisions float to the newest matching archive update. Dependabot has no APT ecosystem and does not update these packages.
+
+| Package | Pin | Workflow |
+|---|---|---|
+| nodejs | 22.22.* | docs.yml |
+| python3, python3.14, python3.14-minimal | 3.14.* | docs.yml |
+| libpython3.14-minimal, libpython3.14-stdlib | 3.14.* | docs.yml |
+| python3-venv, python3.14-venv | 3.14.* | docs.yml |
+| rustc, rustc-1.93 | 1.93.* | ci.yml |
+| cargo, cargo-1.93 | 1.93.* | ci.yml |
+| rustfmt, rustfmt-1.93 | 1.93.* | ci.yml |
+| rust-clippy, rust-1.93-clippy | 1.93.* | ci.yml |
+
+Keep the versioned and unversioned Rust packages on the same major.minor pin, and keep rust-version in Cargo.toml aligned. A partial update can make APT fail or mix toolchain versions. Zensical is the sole PyPI exception. For local documentation work, install its complete pinned dependency set from requirements-docs.txt into the ignored .venv-docs/; the docs workflow uses an isolated virtual environment under RUNNER_TEMP. Do not add toolchain setup actions, downloaded binaries or other package sources.

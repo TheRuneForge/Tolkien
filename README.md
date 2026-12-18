@@ -26,7 +26,7 @@ The initial executable prints the application name and version. This is a starti
 
 - `src/lib.rs` is the library crate: the application name, version and description. `src/main.rs` is the executable that prints them.
 - `tests/application.rs` tests the executable.
-- `docs/` is the documentation site. `docs/agents/` holds notes for coding agents and is not published.
+- `docs/` is the documentation site. Repository instructions and technical conventions are kept in the root `AGENTS.md` and `REPO.md` files.
 - `sv/` holds the Swedish copies of the documentation.
 - `.github/` holds the workflows below, and `CODEOWNERS`.
 
@@ -39,7 +39,7 @@ The initial executable prints the application name and version. This is a starti
 | Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
 
-Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `docs/agents/ubuntu-baseline.md` for the Ubuntu baseline.
+Actions are pinned by commit SHA. Merging goes through GitHub's native merge queue. See `REPO.md` for the Ubuntu toolchain and package pins.
 
 ## Documentation
 

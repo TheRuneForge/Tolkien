@@ -2,9 +2,6 @@
 site_name = "Tolkien"
 site_description = "Adaptive, modular document interpretation and rendering engine"
 repo_url = "https://github.com/TheRuneForge/Tolkien"
-exclude_docs = """
-agents/
-"""
 nav = [
   { "Home" = "index.md" },
   { "Current status" = "current-status.md" },
