@@ -1,36 +1,73 @@
-# Repository conventions
+# REPO.md
 
-## Documentation language
+Fakta, konventioner och kommandon för det här repositoryt. Regler för hur agenter arbetar finns i `AGENTS.md` och läggs inte till eller åsidosätts här.
 
-- Write and maintain documentation in English and Swedish.
-- Keep the Swedish version under `/sv`, mirroring the English documentation structure where practical.
-- Keep both language versions aligned when documentation changes; do not leave one language stale.
+## Om repositoryt
 
-## Documentation tooling
+Tolkien är en adaptiv, modulär motor för tolkning och rendering av dokument. Repositoryt innehåller en minimal Rust-grund: ett bibliotek och en körbar fil. Dokumentigenkänning, tolkning, semantisk representation, teman och rendering är inte implementerade än.
 
-- Use Zensical to build and serve the repository documentation.
-- Keep Zensical and its complete dependency set pinned in `requirements-docs.txt`.
-- Install the pinned documentation toolchain into the ignored repository-local `.venv-docs/`; do not install it into the system Python environment or mix it with application dependencies.
-- Python and the virtual-environment support must come from the repository's supported Ubuntu environment. Do not introduce a separate Python toolchain manager or an unpinned documentation dependency.
-- Keep documentation build configuration and navigation in the repository. Validate both language versions with the same documentation build.
+- Språk: Rust, edition 2024, `rust-version = "1.93"`.
+- Paket: `tolkien`, licens Apache-2.0. Inga beroenden i `Cargo.toml`.
+- `Cargo.lock` är incheckad.
+- Standardbranch: `main`.
 
-## Package installation policy
+## Struktur
 
-- Zensical 0.1.6 is the sole PyPI exception to the APT-only package requirement. Install it and its complete pinned dependency set only in `.venv-docs/`, using `requirements-docs.txt`.
-- Python and virtual-environment support must come from Ubuntu APT. Do not generalize the Zensical exception to any other package or tool.
-- Do not bypass dependency, license or security-policy findings; report them and wait for an owner decision when an exception is needed.
+| Sökväg | Innehåll |
+|---|---|
+| `src/lib.rs` | Biblioteket: namn, version och beskrivning från Cargo. |
+| `src/main.rs` | Den körbara filen, som skriver ut namn, version och beskrivning. |
+| `tests/application.rs` | Integrationstest av den körbara filen. |
+| `docs/` | Dokumentationswebbplatsen (Zensical). För människor som vill klona repositoryt och köra koden. |
+| `zensical.toml` | Konfiguration och navigation för dokumentationen. |
+| `requirements-docs.txt` | Låsta beroenden för dokumentationsverktygen. |
+| `.github/` | Workflows, `actions.lock` och Dependabot-konfiguration. |
+| `release-please-config.json`, `.release-please-manifest.json` | Konfiguration och version för release-please. |
+| `CHANGELOG.md` | Skrivs automatiskt av release-please. |
+| `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` | Projektdokument för människor. |
 
-## Repository-specific guidance
+## Lokala kontroller
 
-- Keep this file focused on repository facts, conventions, architecture and documentation/tooling requirements. Agent behavior and task execution rules belong in `AGENTS.md`.
+Följande kommandon motsvarar det som CI kör. Kör dem från repositoryts rot.
 
-- Do not put personal information in code or documentation; use generic placeholders only.
+### Rust
 
-## Ubuntu toolchain
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+cargo build --all-targets --all-features
+```
 
-Linux jobs use ubuntu-latest (Ubuntu 26.04 LTS). Keep that floating runner label; do not replace it with a fixed release label. System toolchains come from Ubuntu APT and are pinned to MAJOR.MINOR.*. Patch levels and Ubuntu revisions float to the newest matching archive update. Dependabot has no APT ecosystem and does not update these packages.
+### Dokumentation
 
-| Package | Pin | Workflow |
+```sh
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install --no-deps -r requirements-docs.txt
+.venv-docs/bin/zensical build --clean --strict
+```
+
+Förhandsgranska lokalt med `.venv-docs/bin/zensical serve`. `.venv-docs/` och `site/` är ignorerade av Git.
+
+### Nya tystningsdirektiv
+
+CI stoppar nya direktiv som tystar skannrar eller lintare i en PR. Samma kontroll lokalt, mot den checkade branchens ändringar jämfört med `origin/main` (ingen träff betyder godkänt):
+
+```sh
+P=$(sed -n "s/.*grep -Ei '\(.*\)' <<<.*/\1/p" .github/workflows/no-suppressions.yml)
+git fetch origin
+git diff -U0 origin/main...HEAD -- . ':!.github/workflows/no-suppressions.yml' | grep -Ei "$P" && echo "Fel: nya tystningsdirektiv" || echo "OK"
+```
+
+### Skannrar
+
+Repositoryts filer definierar inga andra kontroller än de ovan. Inga säkerhets-, beroende- eller hemlighetsskannrar är definierade i repositoryt. Skanning som körs på GitHub är inställningar utanför repositoryt och beskrivs inte här.
+
+## Verktygskedja
+
+Linux-jobb använder `ubuntu-latest` (Ubuntu 26.04 LTS). Behåll den flytande etiketten och ersätt den inte med en fast version. Systemverktyg kommer från Ubuntu APT och är låsta till MAJOR.MINOR.*. Patchnivåer och Ubuntu-revisioner följer det senaste matchande arkivet. Dependabot har inget APT-ekosystem och uppdaterar inte dessa paket.
+
+| Paket | Version | Workflow |
 |---|---|---|
 | nodejs | 22.22.* | docs.yml |
 | python3, python3.14, python3.14-minimal | 3.14.* | docs.yml |
@@ -41,4 +78,25 @@ Linux jobs use ubuntu-latest (Ubuntu 26.04 LTS). Keep that floating runner label
 | rustfmt, rustfmt-1.93 | 1.93.* | ci.yml |
 | rust-clippy, rust-1.93-clippy | 1.93.* | ci.yml |
 
-Keep the versioned and unversioned Rust packages on the same major.minor pin, and keep rust-version in Cargo.toml aligned. A partial update can make APT fail or mix toolchain versions. Zensical is the sole PyPI exception. For local documentation work, install its complete pinned dependency set from requirements-docs.txt into the ignored .venv-docs/; the docs workflow uses an isolated virtual environment under RUNNER_TEMP. Do not add toolchain setup actions, downloaded binaries or other package sources.
+- Håll versionerade och oversionerade Rust-paket på samma MAJOR.MINOR, och håll `rust-version` i `Cargo.toml` i linje med dem. En delvis uppdatering kan få APT att misslyckas eller blanda verktygsversioner.
+- Lägg inte till verktygsinstallerande actions, nedladdade binärer eller andra paketkällor.
+- Zensical är det enda PyPI-undantaget. Det installeras tillsammans med hela det låsta beroendeuppsättningen från `requirements-docs.txt` i en isolerad virtuell miljö: `.venv-docs/` lokalt, under `RUNNER_TEMP` i docs-workflowen. Python och stödet för virtuella miljöer kommer från Ubuntu APT.
+
+## Dokumentation
+
+- Byggs med Zensical. Konfiguration och navigation ligger i repositoryt (`zensical.toml`) och valideras med samma byggkommando som CI (`--strict`).
+- Hela den låsta beroendeuppsättningen för dokumentationsverktygen ligger i `requirements-docs.txt`. Blanda den inte med applikationens beroenden.
+- Dokumentationen publiceras till GitHub Pages från `main`.
+
+## Versioner, releaser och beroenden
+
+- release-please (`release-type: rust`, paket `tolkien`) läser Conventional Commits på `main`, underhåller en release-PR och uppdaterar `Cargo.toml`, `.release-please-manifest.json` och `CHANGELOG.md`. Taggar har prefixet `v`. Inget publiceras till crates.io.
+- `feat:` ger minor, `fix:` ger patch och `!` eller en `BREAKING CHANGE:`-fotnot ger major. Andra typer är `docs`, `test`, `refactor`, `ci` och `chore`.
+- Dependabot kontrollerar `github-actions`, `cargo` och `pip` varje vecka (måndagar, Europe/Stockholm) med sju dagars cooldown. Commit-prefix är `chore`.
+- Workflows använder läsbara releasetaggar. `.github/workflows/actions.lock` skapas av `gh actions-lock` och redigeras inte för hand.
+
+## Konventioner
+
+- Håll kärnan liten och validera mot konkreta dokumentvarianter i stället för att införa generella abstraktioner utan påvisat behov.
+- Lägg inte personuppgifter i kod eller dokumentation. Använd generiska platshållare.
+- Håll repositoryspecifik dokumentation korrekt. Beskriv inte workflows eller automation som inte finns.
