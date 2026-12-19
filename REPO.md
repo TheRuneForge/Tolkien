@@ -43,7 +43,7 @@ cargo build --all-targets --all-features
 
 ```sh
 python3 -m venv .venv-docs
-.venv-docs/bin/pip install --no-deps -r requirements-docs.txt
+.venv-docs/bin/pip install --require-hashes -r requirements-docs.txt
 .venv-docs/bin/zensical build --clean --strict
 ```
 
