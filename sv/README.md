@@ -41,7 +41,7 @@ Det första programmet skriver ut applikationens namn och version. Det är en st
 | Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
 | Security alert issues (`security-alert-issues.yml`) | Gör säkerhetslarm till issues |
 
-Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs inbyggda merge queue. Se `REPO.md` för Ubuntu-verktygskedjan och paketpinnarna.
+Actions är pinnade med commit-SHA. Sammanslagning sker via GitHubs squash auto-merge; ingen merge-kö används. Se `REPO.md` för Ubuntu-verktygskedjan och paketpinnarna.
 
 ## Dokumentation
 
