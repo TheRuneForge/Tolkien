@@ -1,12 +1,10 @@
-# Contributing
+# Att bidra
 
-Tolkien is being developed incrementally. Changes should preserve a small core
-and be validated against concrete document variants rather than introducing
-general abstractions without a demonstrated need.
+Tolkien utvecklas stegvis. Ändringar ska bevara en liten kärna och valideras mot konkreta dokumentvarianter i stället för att införa generella abstraktioner utan påvisat behov.
 
-## Local checks
+## Lokala kontroller
 
-Before opening a pull request, run:
+Kör följande innan du öppnar en pull request:
 
 ```sh
 cargo fmt --all -- --check
@@ -15,28 +13,25 @@ cargo test --all-targets --all-features
 cargo build --all-targets --all-features
 ```
 
-Documentation can be previewed locally with:
+Dokumentationen kan förhandsgranskas lokalt med:
 
 ```sh
 python3 -m venv .venv-docs
-.venv-docs/bin/pip install --no-deps -r requirements-docs.txt
+.venv-docs/bin/pip install --require-hashes -r requirements-docs.txt
 .venv-docs/bin/zensical serve
 ```
 
-Build the documentation with `.venv-docs/bin/zensical build --strict --clean`.
+Bygg dokumentationen med `.venv-docs/bin/zensical build --strict --clean`.
 
-## Commit messages and semantic versioning
+## Commit-meddelanden och semantisk versionering
 
-Use [Conventional Commits](https://www.conventionalcommits.org/):
+Använd [Conventional Commits](https://www.conventionalcommits.org/):
 
-- `feat:` for new functionality (SemVer minor).
-- `fix:` for bug fixes (SemVer patch).
-- `feat!:` or another type with `!` for breaking changes (SemVer major).
-- `docs:`, `test:`, `refactor:`, `ci:`, and `chore:` for other changes.
+- `feat:` för ny funktionalitet (SemVer minor).
+- `fix:` för buggrättningar (SemVer patch).
+- `feat!:` eller en annan typ med `!` för brytande ändringar (SemVer major).
+- `docs:`, `test:`, `refactor:`, `ci:` och `chore:` för övriga ändringar.
 
-A `BREAKING CHANGE:` footer can also declare a breaking change.
+En `BREAKING CHANGE:`-fotnot kan också deklarera en brytande ändring.
 
-Release Please reads commits merged into `main`, maintains a release pull
-request, updates the Rust package version and changelog, and creates a GitHub
-release when that release pull request is merged. It does not publish the
-project to crates.io.
+Release Please läser commits som slagits ihop i `main`, underhåller en release-PR, uppdaterar Rust-paketets version och ändringslogg samt skapar en GitHub-release när release-PR:en slås ihop. Den publicerar inte projektet till crates.io.

@@ -1,7 +1,15 @@
 # Tolkien
 
-**Adaptive, modular document interpretation and rendering engine.**
+**Adaptiv, modulär motor för tolkning och rendering av dokument.**
 
-Tolkien aims to identify, understand, process, and present documents according to their formats, origins, structures, and characteristics. Its design is intended to support historical and modern document formats through an extensible system of specialized components.
+Tolkien är en utbyggbar motor för att identifiera, tolka, bearbeta och presentera dokument utifrån deras format, ursprung, struktur och egenskaper.
 
-The project is in its initial development stage. The architecture and implementation will evolve as real document variants are explored and supported.
+Projektet är i ett tidigt utvecklingsskede. De första implementationerna utvecklas mot konkreta dokumentvarianter, och varje stödd variant valideras från identifiering till presentation i terminalen.
+
+## Projektstatus
+
+Repot innehåller för närvarande den första grunden för ett Rust-program. Igenkänning av dokument, tolkning, semantisk representation, teman och rendering är inte implementerade ännu.
+
+## Utveckling
+
+Se [repots README](https://github.com/TheRuneForge/Tolkien) för bygginstruktioner och [bidragsguiden](https://github.com/TheRuneForge/Tolkien/blob/main/CONTRIBUTING.md) för utveckling och commit-konventioner.

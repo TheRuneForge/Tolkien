@@ -21,7 +21,7 @@ Tolkien är en adaptiv, modulär motor för tolkning och rendering av dokument. 
 | `requirements-docs.txt` | Låsta beroenden för dokumentationsverktygen. |
 | `release-please-config.json`, `.release-please-manifest.json` | Konfiguration och version för release-please. |
 | `CHANGELOG.md` | Skrivs av release-please. |
-| `.github/` | Workflows, `actions.lock` och Dependabot-konfiguration. |
+| `.github/` | Workflows (`ci.yml`, `docs.yml`, `release-please.yml`, `fynd-till-issues.yml` med flera), `actions.lock` och Dependabot-konfiguration. |
 | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE` | Projektdokument för människor. |
 
 ## Lokala kontroller
@@ -88,7 +88,7 @@ Linux-jobb använder `ubuntu-latest` (Ubuntu 26.04 LTS). Behåll den flytande et
 
 ## Versioner, releaser och beroenden
 
-- release-please (`release-type: rust`, paket `tolkien`) uppdaterar `Cargo.toml`, `.release-please-manifest.json` och `CHANGELOG.md`. Taggar har prefixet `v`. Inget publiceras till crates.io.
+- release-please (`release-type: rust`, paket `tolkien`) uppdaterar `Cargo.toml`, `.release-please-manifest.json` och `CHANGELOG.md`. Taggar har formen `tolkien-vX.Y.Z`. Inget publiceras till crates.io.
 - `feat:` ger minor, `fix:` ger patch och `!` eller en `BREAKING CHANGE:`-fotnot ger major. Andra typer är `docs`, `test`, `refactor`, `ci` och `chore`.
 - Dependabot kontrollerar `github-actions`, `cargo` och `pip` varje vecka (måndagar, Europe/Stockholm) med sju dagars cooldown. Commit-prefix är `chore`.
 - `.github/workflows/actions.lock` skapas av `gh actions-lock` och redigeras inte för hand.
