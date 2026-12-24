@@ -1,0 +1,11 @@
+# DeepSource läser filen från standardgrenen och avbryter analysen om den saknas.
+version = 1
+
+[[analyzers]]
+name = "rust"
+
+  [analyzers.meta]
+  msrv = "1.93.0"
+
+[[analyzers]]
+name = "secrets"
