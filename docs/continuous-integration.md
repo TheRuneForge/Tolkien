@@ -1,10 +1,10 @@
-# Continuous integration
+# Kontinuerlig integration
 
-| Workflow | What it does |
+| Arbetsflöde | Vad det gör |
 | --- | --- |
-| Rust CI (`ci.yml`) | `cargo fmt --check`, Clippy, tests and build, with Rust installed from the Ubuntu archive |
-| Documentation (`docs.yml`) | Builds the documentation site on changes to it and deploys it to GitHub Pages from `main` |
-| Release Please (`release-please.yml`) | Maintains the release pull request from Conventional Commits; it does not publish to crates.io |
-| Security alert issues (`security-alert-issues.yml`) | Turns security alerts into issues |
+| CI (`ci.yml`) | `cargo fmt --check`, Clippy, tester och bygge, med Rust installerat från Ubuntus arkiv |
+| Dokumentation (`docs.yml`) | Bygger dokumentationssajten vid pull requests och pushar till `main` och publicerar den på GitHub Pages från `main` |
+| Release Please (`release-please.yml`) | Underhåller release-PR:en utifrån Conventional Commits; publicerar inte till crates.io |
+| Fynd till issues (`fynd-till-issues.yml`) | Gör fynd från code scanning, Dependabot och code quality till issues |
 
-Workflow files use readable release tags; GitHub's Actions policy requires `.github/workflows/actions.lock` to record immutable commit resolutions. GitHub auto-merge uses squash; there is no merge queue. See `REPO.md` for the Ubuntu toolchain and package pins.
+Workflow-filerna använder läsbara release-taggar, och GitHubs Actions-policy kräver att `.github/workflows/actions.lock` låser dem till oföränderliga commits. Sammanslagning sker via GitHubs squash auto-merge; ingen merge-kö används. Se `REPO.md` för Ubuntu-verktygskedjan och paketpinnarna.

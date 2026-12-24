@@ -1,6 +1,6 @@
-# Build and run
+# Bygga och köra
 
-Requires Rust 1.93 or newer with Cargo.
+Kräver Rust 1.93 eller nyare med Cargo.
 
 ```sh
 cargo build
@@ -8,4 +8,4 @@ cargo run
 cargo test
 ```
 
-The initial executable prints the application name and version. This is a starting point for the document-processing pipeline, not a functional document reader yet.
+Det första programmet skriver ut applikationens namn och version. Det är en startpunkt för dokumentflödet, inte en fungerande dokumentläsare ännu.
