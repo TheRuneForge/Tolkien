@@ -1,3 +1,3 @@
-# License
+# Licens
 
-Licensed under the [Apache License, Version 2.0](https://github.com/TheRuneForge/Tolkien/blob/main/LICENSE).
+Licensierad under [Apache License, Version 2.0](https://github.com/TheRuneForge/Tolkien/blob/main/LICENSE).
