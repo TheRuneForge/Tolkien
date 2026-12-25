@@ -13,9 +13,8 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  quality:
+  test:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
-    name: Format, lint, test, and build
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
